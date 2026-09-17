@@ -1,3 +1,5 @@
 config.local.json
 exported-*.json
 *.log
+keys.env
+*.pem
