@@ -27,12 +27,27 @@ the supported endpoint-hook context rather than from the partial update payload.
 
 All other Better Auth catch-all operations for a known inactive session return
 `403 ACCOUNT_INACTIVE`. Sign-out is dispatched without an account-policy
-preflight so cookie/session cleanup remains available. Session creation fails
-closed for inactive accounts. Normal session refresh remains available only to
-`ACTIVE` accounts; inactive accounts cannot use `/get-session` to extend a
-session. The remaining self-service endpoints exist only for sign-out,
-inspection of other sessions, and session revocation. Authorization for Takineo
-product APIs continues to require an active server-side session independently.
+preflight so cookie/session cleanup remains available.
+
+Runtime authentication uses one Prisma client on `DATABASE_URL`. Better Auth's
+Prisma adapter leaves SQL transactions off unless `transaction: true` is set;
+Takineo does not set that. The session-create status read is therefore not a
+`DIRECT_URL` / replica-URL split from the signup write.
+
+Session creation fails closed for `SUSPENDED` and `DISABLED` rows, and for a
+missing row on any path other than `/sign-up/email`. A lag-hidden inactive
+user on sign-in must not be treated as a new `ACTIVE` account. The signup path
+may proceed when the new row is not yet visible because new users are `ACTIVE`
+by schema default. Product API session reads continue to fail closed when the
+user is missing. Normal session refresh remains available only to `ACTIVE`
+accounts; inactive accounts cannot use `/get-session` to extend a session.
+The remaining self-service endpoints exist only for sign-out, inspection of
+other sessions, and session revocation. Authorization for Takineo product APIs
+continues to require an active server-side session independently. Trusted auth
+origins include the configured `BETTER_AUTH_URL` and the canonical Talkinu site
+origin (`https://talkinu.com` and `https://www.talkinu.com`) so custom-domain
+requests are not rejected when Netlify still reports a `*.netlify.app`
+identity.
 
 ## Authorization
 

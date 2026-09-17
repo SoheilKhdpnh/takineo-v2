@@ -2,6 +2,8 @@ import "server-only";
 
 import { z } from "zod";
 
+import { SITE_URL } from "@/lib/site";
+
 const postgresUrlSchema = z
   .string()
   .min(1, "DATABASE_URL is required")
@@ -29,12 +31,12 @@ const serverEnvironmentSchema = z.object({
     ),
 });
 
-// Netlify injects the site's canonical URL as `URL` (and
-// `DEPLOY_PRIME_URL` for deploy previews/branch deploys), so
-// BETTER_AUTH_URL only needs to be set explicitly for local dev
-// or to override the auto-detected domain.
+// Prefer an explicit BETTER_AUTH_URL. Production Talkinu must use
+// talkinu.com even if Netlify's platform `URL` is still the
+// *.netlify.app identity. Deploy previews keep URL / DEPLOY_PRIME_URL.
 const resolvedBetterAuthUrl =
   process.env.BETTER_AUTH_URL ??
+  (process.env.CONTEXT === "production" ? SITE_URL : undefined) ??
   process.env.URL ??
   process.env.DEPLOY_PRIME_URL;
 

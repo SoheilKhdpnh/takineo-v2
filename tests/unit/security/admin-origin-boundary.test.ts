@@ -18,8 +18,15 @@ function request(origin?: string) {
 }
 
 describe("administrative trusted-origin boundary", () => {
-  it("accepts only the exact configured application origin", () => {
+  it("accepts the configured application origin", () => {
     expect(hasTrustedRequestOrigin(request("https://app.takineo.test"))).toBe(
+      true,
+    );
+  });
+
+  it("accepts the canonical Talkinu origin even when BETTER_AUTH_URL differs", () => {
+    expect(hasTrustedRequestOrigin(request("https://talkinu.com"))).toBe(true);
+    expect(hasTrustedRequestOrigin(request("https://www.talkinu.com"))).toBe(
       true,
     );
   });
