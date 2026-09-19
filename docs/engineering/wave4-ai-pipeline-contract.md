@@ -1316,12 +1316,16 @@ provider.
 
 ### M4 — real engine adapters
 
-**M4 status: code-complete; workstation-proven; VPS execution-unverified.**
+**M4 status: code-complete; workstation-proven; persist write-path
+code-complete / execution-unverified; VPS execution-unverified.**
 Adapters, fail-closed env, local-filesystem audio, and unit tests with injected
 process runners are in the tree. On 2026-09-16 this Windows workstation ran
 real `whisper-cli` v1.9.2 and CPU `llama-cli` b10991 against the pinned D:
 weights: SAPI fixture audio transcribed, analysis JSON assembled, PAST_SIMPLE
-sites split in domain. The Iranian analysis VPS has not yet run this path.
+sites split in domain. The eleven-table `SUCCEEDED` persist path is wired and
+unit-tested against mocked Prisma; a live database persist of a real engine
+run has not yet been proven. The Iranian analysis VPS has not yet run this
+path.
 
 Self-hosting is locked. A `whisper.cpp` transcription adapter and a
 `llama.cpp` adapter for `Qwen/Qwen2.5-7B-Instruct` Q4_K_M behind the same
@@ -1332,8 +1336,16 @@ CPU-only Iranian VPS**, not the LiveKit contractor host.
 Live speech never reaches a shell. `runCommand` uses `spawn(command, args)`
 with `shell` unset. Whisper is given a temp WAV path via `-f`. The analysis
 prompt is one `-p` argv element, not a concatenated command string. Against
-current `llama-cli`, the argv also includes `--simple-io` and `-st` so the
-subprocess emits JSON and exits instead of staying in chat.
+current `llama-cli`, the argv also includes `--simple-io`, `-st`,
+`--no-warmup`, and `--no-display-prompt` so the subprocess emits JSON and
+exits instead of staying in chat or paying for an empty warmup run.
+
+A successful job writes the transcript, report, fluency profile, corrections,
+vocabulary, weak points, suggestions, and the `ANALYZING -> SUCCEEDED`
+compare-and-set in one transaction (§13.6). Same
+`(studentAudioArtifactId, requestIdempotencyKey)` replay returns the existing
+run and does not invoke engines again. Engine failures mark the in-flight run
+`FAILED` and do not leave partial output visible.
 
 The job route constructs engines through `createSessionAnalysisEngines()`.
 Every engine path, model identity, timeout, and sampling bound **fails closed
