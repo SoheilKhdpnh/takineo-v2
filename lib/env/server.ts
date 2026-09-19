@@ -29,10 +29,18 @@ const serverEnvironmentSchema = z.object({
     ),
 });
 
+// Prefer an explicit BETTER_AUTH_URL. Netlify deploy identities
+// (`URL`, `DEPLOY_PRIME_URL`) are a fallback so auth is not left
+// unconfigured when only the platform URL is present.
+const resolvedBetterAuthUrl =
+  process.env.BETTER_AUTH_URL ??
+  process.env.URL ??
+  process.env.DEPLOY_PRIME_URL;
+
 const parsedEnvironment =
   serverEnvironmentSchema.safeParse({
     DATABASE_URL: process.env.DATABASE_URL,
-    BETTER_AUTH_URL: process.env.BETTER_AUTH_URL,
+    BETTER_AUTH_URL: resolvedBetterAuthUrl,
     BETTER_AUTH_SECRET:
       process.env.BETTER_AUTH_SECRET,
   });

@@ -41,6 +41,7 @@ describe("fake live-session provider", () => {
     expect(ref).not.toBe("student-user");
     expect(ref).toMatch(/^fake-ppr:/);
     expect(ref).not.toBe(provider.allocateProviderParticipantRef());
+    expect(provider.getJoinUrl()).toBe("fake://live-session");
   });
 
   it("treats credential expiration as distinct from explicit revocation", async () => {
