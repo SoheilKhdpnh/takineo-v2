@@ -21,6 +21,10 @@ ENV PRISMA_DATABASE_ADAPTER=pg
 # Prisma generate does not need a live database.
 ENV DATABASE_URL=postgresql://takineo:takineo@127.0.0.1:5432/takineo
 ENV DIRECT_URL=postgresql://takineo:takineo@127.0.0.1:5432/takineo
+# Placeholders so page-data collection can import server env. Real values are
+# injected when the container starts.
+ENV BETTER_AUTH_URL=http://127.0.0.1:3000
+ENV BETTER_AUTH_SECRET=build-time-placeholder-secret-32chars
 RUN npx prisma generate && npm run build
 
 FROM node:24-bookworm-slim AS runner
@@ -40,7 +44,11 @@ COPY --from=builder /app/public ./public
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/lib/generated ./lib/generated
 COPY --from=builder /app/next.config.ts ./
+COPY --from=builder /app/tsconfig.json ./
+COPY --from=builder /app/i18n ./i18n
+COPY --from=builder /app/lib/security/browser-security-headers.ts ./lib/security/browser-security-headers.ts
 COPY --from=builder /app/messages ./messages
+COPY --from=builder /app/content ./content
 USER nextjs
 EXPOSE 3000
 CMD ["npm", "run", "start"]

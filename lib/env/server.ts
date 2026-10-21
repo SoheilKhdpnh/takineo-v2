@@ -33,17 +33,22 @@ const serverEnvironmentSchema = z.object({
 // `DEPLOY_PRIME_URL` for deploy previews/branch deploys), so
 // BETTER_AUTH_URL only needs to be set explicitly for local dev
 // or to override the auto-detected domain.
+function readServerEnv(name: string): string | undefined {
+  // Bracket access stays dynamic so a Docker build placeholder is not
+  // compiled into the server bundle.
+  return process.env[name];
+}
+
 const resolvedBetterAuthUrl =
-  process.env.BETTER_AUTH_URL ??
-  process.env.URL ??
-  process.env.DEPLOY_PRIME_URL;
+  readServerEnv("BETTER_AUTH_URL") ??
+  readServerEnv("URL") ??
+  readServerEnv("DEPLOY_PRIME_URL");
 
 const parsedEnvironment =
   serverEnvironmentSchema.safeParse({
-    DATABASE_URL: process.env.DATABASE_URL,
+    DATABASE_URL: readServerEnv("DATABASE_URL"),
     BETTER_AUTH_URL: resolvedBetterAuthUrl,
-    BETTER_AUTH_SECRET:
-      process.env.BETTER_AUTH_SECRET,
+    BETTER_AUTH_SECRET: readServerEnv("BETTER_AUTH_SECRET"),
   });
 
 if (!parsedEnvironment.success) {
