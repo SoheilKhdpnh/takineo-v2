@@ -563,6 +563,7 @@ enum SpeakingSessionAudioContainer {
   MP4
   MP3
   WAV
+  WEBM
 }
 
 enum SpeakingSessionAnalysisRunStatus {

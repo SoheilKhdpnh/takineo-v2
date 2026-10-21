@@ -60,6 +60,7 @@ import {
 import {
   BrowserSessionRecorder,
   sessionRecordingFileName,
+  uploadSessionMicrophone,
 } from "@/components/live-session/session-recording";
 import {
   SESSION_EXTENSION_TOPIC,
@@ -166,6 +167,11 @@ export function LiveSessionJoinRoom({
   const [bookedTimeElapsed, setBookedTimeElapsed] = useState(false);
   const extensionRef = useRef<SessionExtensionMinutes | null>(null);
   const recorderRef = useRef<BrowserSessionRecorder | null>(null);
+  const microphoneUploadRef = useRef<BrowserSessionRecorder | null>(null);
+  const microphoneStartedAtRef = useRef<number | null>(null);
+  const [recordingUpload, setRecordingUpload] = useState<
+    "sending" | "sent" | "failed" | null
+  >(null);
   const [recording, setRecording] = useState<{
     url: string;
     fileName: string;
@@ -243,7 +249,35 @@ export function LiveSessionJoinRoom({
     void room?.disconnect();
     const recorder = recorderRef.current;
     recorderRef.current = null;
+    const microphoneUpload = microphoneUploadRef.current;
+    microphoneUploadRef.current = null;
+    const microphoneStartedAt = microphoneStartedAtRef.current;
+    microphoneStartedAtRef.current = null;
     setRecordingLocally(false);
+
+    if (microphoneUpload) {
+      setRecordingUpload("sending");
+      void microphoneUpload.stop().then((captured) => {
+        if (!captured) {
+          setRecordingUpload("failed");
+          return;
+        }
+
+        const durationMs = Math.max(
+          1,
+          Date.now() - (microphoneStartedAt ?? Date.now()),
+        );
+
+        void uploadSessionMicrophone({
+          sessionId: context.sessionId,
+          blob: captured.blob,
+          mimeType: captured.mimeType,
+          durationMs,
+        }).then((result) => {
+          setRecordingUpload(result);
+        });
+      });
+    }
 
     if (recorder) {
       void recorder.stop().then((captured) => {
@@ -491,6 +525,13 @@ export function LiveSessionJoinRoom({
 
       if (microphone?.track) {
         rememberAudio(microphone.track);
+        const uploadRecorder = new BrowserSessionRecorder();
+
+        if (uploadRecorder.start()) {
+          uploadRecorder.addTrack(microphone.track.mediaStreamTrack);
+          microphoneUploadRef.current = uploadRecorder;
+          microphoneStartedAtRef.current = Date.now();
+        }
       }
     } catch {
       setMuted(true);
@@ -779,6 +820,7 @@ export function LiveSessionJoinRoom({
             void handleJoin();
           }}
           recording={recording}
+          recordingUpload={recordingUpload}
         />
       </>
     );

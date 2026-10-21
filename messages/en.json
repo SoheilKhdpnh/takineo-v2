@@ -1371,7 +1371,12 @@
       "submitError": "Talkinu could not save that rating. You can try again or skip.",
       "backToDashboard": "Back to dashboard",
       "downloadRecording": "Download recording",
-      "recordingLocalOnly": "This file stays on this device. Talkinu does not store it."
+      "recordingLocalOnly": "A copy of your microphone is sent for the lesson report. You can also keep this download on this device.",
+      "recordingUpload": {
+        "sending": "Sending your microphone recording…",
+        "sent": "Your microphone recording was saved for the lesson report.",
+        "failed": "Talkinu could not save the recording. Use the download and send it later."
+      }
     },
     "errors": {
       "notParticipant": "You are not a participant of this speaking session.",

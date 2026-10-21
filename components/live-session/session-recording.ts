@@ -167,3 +167,29 @@ export class BrowserSessionRecorder {
     return { blob, mimeType: this.mimeType };
   }
 }
+
+export async function uploadSessionMicrophone(input: {
+  sessionId: string;
+  blob: Blob;
+  mimeType: string;
+  durationMs: number;
+}): Promise<"sent" | "failed"> {
+  const body = new FormData();
+  body.set("durationMs", String(input.durationMs));
+  body.set("file", input.blob, "microphone");
+
+  try {
+    const response = await fetch(
+      `/api/sessions/${encodeURIComponent(input.sessionId)}/recording`,
+      {
+        method: "POST",
+        body,
+        credentials: "same-origin",
+      },
+    );
+
+    return response.ok ? "sent" : "failed";
+  } catch {
+    return "failed";
+  }
+}

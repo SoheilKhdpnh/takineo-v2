@@ -50,6 +50,7 @@ export function SessionWrapUp({
   onSubmitReview,
   onRejoin,
   recording = null,
+  recordingUpload = null,
 }: {
   brand: string;
   sessionId: string;
@@ -65,6 +66,7 @@ export function SessionWrapUp({
     url: string;
     fileName: string;
   } | null;
+  recordingUpload?: "sending" | "sent" | "failed" | null;
 }) {
   const t = useTranslations("LiveSessionJoin");
   const dashboardHref = getRoleHome(viewerRole);
@@ -291,6 +293,11 @@ export function SessionWrapUp({
               <p className="mt-2 text-sm leading-6 text-ink-muted">
                 {t("wrapUp.recordingLocalOnly")}
               </p>
+              {recordingUpload ? (
+                <p className="mt-2 text-sm leading-6 text-ink-muted" role="status">
+                  {t(`wrapUp.recordingUpload.${recordingUpload}`)}
+                </p>
+              ) : null}
             </div>
           ) : null}
 
