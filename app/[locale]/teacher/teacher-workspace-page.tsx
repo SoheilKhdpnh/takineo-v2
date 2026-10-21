@@ -7,6 +7,7 @@ import { TeacherAvailabilityPanel } from "@/components/availability/TeacherAvail
 import { TeacherApplicationSubmit } from "@/components/profiles/TeacherApplicationSubmit";
 import { TeacherProfileForm } from "@/components/profiles/TeacherProfileForm";
 import { UpcomingSessionsPanel } from "@/components/sessions/UpcomingSessionsPanel";
+import { TeacherLessonReports } from "@/components/session-analysis/TeacherLessonReports";
 import { TeacherProfileOverview } from "@/components/teacher/TeacherProfileOverview";
 import { CalendarIcon } from "@/components/ui/WorkspaceIcons";
 import { requireAppLocale } from "@/i18n/locale";
@@ -132,6 +133,11 @@ export async function TeacherWorkspacePage({
         <section id="sessions" className="mt-6 scroll-mt-24">
           <UpcomingSessionsPanel viewerRole="TEACHER" />
         </section>
+
+        <TeacherLessonReports
+          teacherUserId={session.user.id}
+          locale={locale}
+        />
 
         <section id="application" className="mt-6 scroll-mt-24">
           <TeacherApplicationSubmit

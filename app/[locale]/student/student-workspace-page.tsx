@@ -3,6 +3,7 @@ import {
   setRequestLocale,
 } from "next-intl/server";
 
+import { StudentLessonReports } from "@/components/session-analysis/StudentLessonReports";
 import { UpcomingSessionsPanel } from "@/components/sessions/UpcomingSessionsPanel";
 import { TeacherDiscoveryPanel } from "@/components/teachers/TeacherDiscoveryPanel";
 import { StudentProfileForm } from "@/components/profiles/StudentProfileForm";
@@ -87,6 +88,11 @@ export async function StudentWorkspacePage({
         >
           <UpcomingSessionsPanel viewerRole="STUDENT" />
         </section>
+
+        <StudentLessonReports
+          studentUserId={session.user.id}
+          locale={locale}
+        />
 
         <div className="mt-6">
           <StudentAiChatPanel />

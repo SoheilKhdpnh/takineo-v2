@@ -1448,5 +1448,20 @@
       "generic": "The assistant could not answer. Try again in a moment.",
       "network": "We could not reach Talkinu. Check your connection and try again."
     }
+  },
+  "LessonReport": {
+    "teacherTitle": "Lesson reports",
+    "teacherDescription": "Review the AI notes, add what the student should hear, and send the report to their profile.",
+    "teacherEmpty": "Finished lessons will appear here.",
+    "teacherNote": "Your note for the student",
+    "focusNext": "Focus next lesson",
+    "sendToStudent": "Send to student",
+    "sending": "Sending…",
+    "sent": "Sent to the student's profile.",
+    "sendFailed": "Talkinu could not send this report.",
+    "analysisWaiting": "The AI notes are not ready yet. You can still write your own and send them.",
+    "studentTitle": "Lesson reports",
+    "studentDescription": "Reports appear here after your teacher sends them.",
+    "studentEmpty": "No lesson report has been sent yet."
   }
 }
