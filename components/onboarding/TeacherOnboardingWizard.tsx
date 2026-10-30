@@ -103,7 +103,7 @@ export function TeacherOnboardingWizard({ initialName }: TeacherOnboardingWizard
     <div className="mx-auto w-full max-w-xl pb-8">
       <nav
         aria-label={t("stepsNavLabel")}
-        className="sticky top-0 z-20 -mx-4 mb-6 border-b border-[#edddd4] bg-[#fffaf6]/95 px-4 py-3 backdrop-blur-sm sm:-mx-0 sm:mb-8 sm:rounded-2xl sm:border sm:px-3"
+        className="sticky top-0 z-20 -mx-4 mb-6 border-b border-[#e7e5e4] bg-[#faf7f2] px-4 py-3 sm:-mx-0 sm:mb-8 sm:rounded-2xl sm:border sm:px-3"
       >
         <ol className="flex gap-1 overflow-x-auto pb-1 text-[11px] font-medium text-zinc-500 sm:gap-2 sm:text-xs [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {TEACHER_ONBOARDING_STEPS.map((item, index) => {
@@ -118,8 +118,8 @@ export function TeacherOnboardingWizard({ initialName }: TeacherOnboardingWizard
                     isCurrent
                       ? "inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-2.5 py-1.5 text-white"
                       : isDone
-                        ? "inline-flex items-center gap-1.5 rounded-full bg-[#edddd4] px-2.5 py-1.5 text-[#9a3412]"
-                        : "inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1.5 ring-1 ring-[#edddd4]"
+                        ? "inline-flex items-center gap-1.5 rounded-full bg-[#e7e5e4] px-2.5 py-1.5 text-[#9a3412]"
+                        : "inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1.5 ring-1 ring-[#e7e5e4]"
                   }
                 >
                   <span
@@ -127,7 +127,7 @@ export function TeacherOnboardingWizard({ initialName }: TeacherOnboardingWizard
                       isCurrent
                         ? "grid size-4 place-items-center rounded-full bg-white text-[10px] font-semibold text-zinc-950"
                         : isDone
-                          ? "grid size-4 place-items-center rounded-full bg-[#c2410c] text-[10px] font-semibold text-white"
+                          ? "grid size-4 place-items-center rounded-full bg-[#9a3412] text-[10px] font-semibold text-white"
                           : "grid size-4 place-items-center rounded-full bg-zinc-100 text-[10px] font-semibold text-zinc-600"
                     }
                   >
@@ -156,7 +156,7 @@ export function TeacherOnboardingWizard({ initialName }: TeacherOnboardingWizard
         </p>
       ) : null}
 
-      <div className="sticky bottom-0 z-20 -mx-4 mt-8 border-t border-[#edddd4] bg-[#fffaf6]/95 px-4 py-3 backdrop-blur-sm sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
+      <div className="sticky bottom-0 z-20 -mx-4 mt-8 border-t border-[#e7e5e4] bg-[#faf7f2] px-4 py-3 sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0">
         <div className="flex gap-3">
           <button
             type="button"

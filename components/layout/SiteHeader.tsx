@@ -22,7 +22,7 @@ export async function SiteHeader({
   });
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-[#fffaf6]/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link
           href="/"
@@ -38,7 +38,7 @@ export async function SiteHeader({
           <TeachersNavLink />
           <Link
             href="/blog"
-            className="hidden min-h-10 items-center rounded-md px-3 text-sm font-semibold text-ink hover:bg-[#fed7aa]/60 sm:inline-flex"
+            className="hidden min-h-10 cursor-pointer items-center rounded-lg px-3 text-sm font-semibold text-ink transition duration-200 hover:bg-mint sm:inline-flex"
           >
             {t("blog")}
           </Link>

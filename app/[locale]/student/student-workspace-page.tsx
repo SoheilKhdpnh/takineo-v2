@@ -41,8 +41,8 @@ export async function StudentWorkspacePage({
   if (!profileCompleted) {
     return (
       <main className="px-4 py-8 sm:px-6 lg:px-8">
-        <section className="mx-auto w-full max-w-2xl rounded-2xl border border-[#edddd4] bg-white p-6 sm:p-10">
-          <p className="text-sm font-semibold tracking-[0.14em] text-[#c2410c] uppercase">
+        <section className="mx-auto w-full max-w-2xl rounded-2xl border border-[#e7e5e4] bg-white p-6 sm:p-10">
+          <p className="text-sm font-semibold tracking-[0.14em] text-[#9a3412] uppercase">
             {t("eyebrow")}
           </p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-950">
@@ -102,7 +102,7 @@ export async function StudentWorkspacePage({
           id="messages"
           className="mt-6 scroll-mt-24"
         >
-          <div className="rounded-2xl border border-[#edddd4] bg-white p-5 sm:p-6">
+          <div className="rounded-2xl border border-[#e7e5e4] bg-white p-5 sm:p-6">
             <h2 className="text-lg font-semibold text-zinc-950">
               {t("discoverTitle")}
             </h2>
@@ -119,7 +119,7 @@ export async function StudentWorkspacePage({
           id="settings"
           className="mt-6 mb-8 scroll-mt-24"
         >
-          <div className="rounded-2xl border border-[#edddd4] bg-white p-5 sm:p-6">
+          <div className="rounded-2xl border border-[#e7e5e4] bg-white p-5 sm:p-6">
             <h2 className="text-lg font-semibold text-zinc-950">
               {t("settingsTitle")}
             </h2>

@@ -115,7 +115,7 @@ export function AdminShell({
         </aside>
 
         <div className="min-w-0">
-          <header className="border-b border-zinc-200/80 bg-zinc-50/85 px-4 py-5 pe-28 backdrop-blur sm:px-7 sm:pe-32 lg:px-10 lg:py-7 lg:pe-32 xl:px-14">
+          <header className="border-b border-zinc-200/80 bg-[#faf7f2] px-4 py-5 pe-28 sm:px-7 sm:pe-32 lg:px-10 lg:py-7 lg:pe-32 xl:px-14">
             <div className="mx-auto flex max-w-6xl items-center justify-between gap-6">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">

@@ -773,19 +773,19 @@ export function TeacherAvailabilityPanel() {
   }
 
   const panelHeader = (
-    <header className="border-b border-[#edddd4] bg-[linear-gradient(135deg,#fff4ed_0%,#fffaf6_60%,#ffffff_100%)] px-5 py-6 sm:px-8">
+    <header className="border-b border-[#e7e5e4] bg-[linear-gradient(135deg,#f5efe6_0%,#faf7f2_60%,#ffffff_100%)] px-5 py-6 sm:px-8">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex max-w-2xl items-start gap-4">
           <span
             aria-hidden="true"
-            className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#c2410c] text-white shadow-[0_12px_28px_-16px_rgba(194,65,12,0.9)]"
+            className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#9a3412] text-white shadow-[0_12px_28px_-16px_rgba(154,52,18,0.9)]"
           >
             <CalendarIcon />
           </span>
           <div>
             <p
               className={[
-                "text-xs font-semibold text-[#c2410c]",
+                "text-xs font-semibold text-[#9a3412]",
                 locale === "fa"
                   ? "tracking-normal"
                   : "uppercase tracking-[0.16em]",
@@ -805,8 +805,8 @@ export function TeacherAvailabilityPanel() {
           </div>
         </div>
 
-        <div className="flex items-start gap-2.5 rounded-2xl bg-white px-4 py-3 text-sm text-zinc-600 ring-1 ring-[#edddd4]">
-          <ClockIcon className="mt-0.5 size-4 text-[#c2410c]" />
+        <div className="flex items-start gap-2.5 rounded-2xl bg-white px-4 py-3 text-sm text-zinc-600 ring-1 ring-[#e7e5e4]">
+          <ClockIcon className="mt-0.5 size-4 text-[#9a3412]" />
           <div>
           <p className="font-semibold text-zinc-950">
             {t("tehranTime")}
@@ -828,7 +828,7 @@ export function TeacherAvailabilityPanel() {
   );
 
   const panelClassName =
-    "overflow-hidden rounded-[1.75rem] border border-[#edddd4] bg-white shadow-[0_24px_60px_-42px_rgba(28,20,16,0.45)]";
+    "overflow-hidden rounded-[1.75rem] border border-[#e7e5e4] bg-white shadow-[0_24px_60px_-42px_rgba(28,20,16,0.45)]";
 
   if (loadState === "loading") {
     return (
@@ -849,12 +849,12 @@ export function TeacherAvailabilityPanel() {
             <div className="h-5 w-44 rounded-full bg-[#f3e7df]" />
             <div className="grid grid-cols-3 gap-2">
               {[0, 1, 2].map((item) => (
-                <div key={item} className="h-14 rounded-xl bg-[#fff4ed]" />
+                <div key={item} className="h-14 rounded-xl bg-[#f5efe6]" />
               ))}
             </div>
-            <div className="h-72 rounded-2xl bg-[#fffaf6] ring-1 ring-[#edddd4]" />
+            <div className="h-72 rounded-2xl bg-[#faf7f2] ring-1 ring-[#e7e5e4]" />
           </div>
-          <div className="h-80 animate-pulse rounded-2xl bg-[#fffaf6] ring-1 ring-[#edddd4]" />
+          <div className="h-80 animate-pulse rounded-2xl bg-[#faf7f2] ring-1 ring-[#e7e5e4]" />
         </div>
       </section>
     );
@@ -870,7 +870,7 @@ export function TeacherAvailabilityPanel() {
         <div className="p-5 sm:p-8">
           <div
             role="status"
-            className="rounded-2xl border border-[#f5c9ad] bg-[#fff4ed] p-6 text-[#7c2d12]"
+            className="rounded-2xl border border-[#f5c9ad] bg-[#f5efe6] p-6 text-[#7c2d12]"
           >
             <p className="text-lg font-semibold">
               {t("lockedTitle")}
@@ -887,7 +887,7 @@ export function TeacherAvailabilityPanel() {
                   handleLoadFailure,
                 );
               }}
-              className="mt-5 rounded-xl bg-[#c2410c] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#9a3412] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c2410c]"
+              className="mt-5 rounded-xl bg-[#9a3412] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#7c2d12] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9a3412]"
             >
               {t("checkAgain")}
             </button>

@@ -245,7 +245,7 @@ export function SignUpForm() {
           setError(null);
           setPhoneError(null);
         }}
-        className="mb-6 flex w-full items-center justify-center gap-2 rounded-xl border border-[#edddd4] bg-white px-4 py-3 text-sm font-medium text-zinc-900 shadow-sm transition hover:bg-[#fff4ed]"
+        className="mb-6 flex w-full items-center justify-center gap-2 rounded-xl border border-[#e7e5e4] bg-white px-4 py-3 text-sm font-medium text-zinc-900 shadow-sm transition hover:bg-[#f5efe6]"
       >
         {method === "phone" ? t("signUpWithEmail") : t("signUpWithPhone")}
       </button>
@@ -379,7 +379,7 @@ export function SignUpForm() {
             type="checkbox"
             checked={termsAccepted}
             onChange={(event) => setTermsAccepted(event.target.checked)}
-            className="mt-1 size-4 rounded border-zinc-300 text-[#c2410c]"
+            className="mt-1 size-4 rounded border-zinc-300 text-[#9a3412]"
           />
           <span>
             {t.rich("agreeToTerms", {
@@ -400,7 +400,7 @@ export function SignUpForm() {
             type="checkbox"
             checked={rememberMe}
             onChange={(event) => setRememberMe(event.target.checked)}
-            className="mt-1 size-4 rounded border-zinc-300 text-[#c2410c]"
+            className="mt-1 size-4 rounded border-zinc-300 text-[#9a3412]"
           />
           <span>
             <span className="font-medium">{t("rememberMe")}</span>
@@ -423,7 +423,7 @@ export function SignUpForm() {
         <button
           type="submit"
           disabled={!canSubmit}
-          className="w-full rounded-xl bg-[#c2410c] px-4 py-3 font-medium text-white transition hover:bg-[#9a3412] disabled:cursor-not-allowed disabled:opacity-60"
+          className="w-full rounded-xl bg-[#9a3412] px-4 py-3 font-medium text-white transition hover:bg-[#7c2d12] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting ? t("creatingAccount") : t("createAccount")}
         </button>

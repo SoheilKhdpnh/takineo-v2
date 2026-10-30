@@ -529,7 +529,7 @@ export function TeacherBookingExperience({
             <div
               key={index}
               aria-hidden="true"
-              className="h-12 animate-pulse rounded-md bg-[#fff4ed] motion-reduce:animate-none"
+              className="h-12 animate-pulse rounded-md bg-[#f5efe6] motion-reduce:animate-none"
             />
           ))}
         </div>

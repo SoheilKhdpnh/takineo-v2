@@ -25,7 +25,7 @@ const MUTED = "#6b7280";
 const RULE = "#bfd4ea";
 const MARGIN = "#f2a7a7";
 const HEADER_FILL = "#fde7d6";
-const ACCENT = "#c2410c";
+const ACCENT = "#9a3412";
 
 // Template text is English lesson content in every UI locale.
 const TIMELINE_LABELS = ["PAST", "NOW", "FUTURE"] as const;
@@ -163,7 +163,7 @@ function vocabularyCard(center: BoardPoint, fonts: TemplateFonts): ExcalidrawEle
       width,
       height,
       strokeColor: ACCENT,
-      backgroundColor: "#fffaf6",
+      backgroundColor: "#faf7f2",
       fillStyle: "solid",
       strokeWidth: 2,
       roughness: 0,

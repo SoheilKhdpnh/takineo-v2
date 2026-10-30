@@ -54,8 +54,8 @@ export default async function TeacherPendingPage({
       {access.teacherProfile?.applicationStatus === "DRAFT" ? (
         <TeacherOnboardingPendingSubmit />
       ) : (
-        <div className="w-full max-w-md rounded-2xl border border-[#edddd4] bg-white p-8 text-center shadow-sm">
-          <p className="text-sm font-semibold tracking-[0.18em] text-[#c2410c] uppercase">
+        <div className="w-full max-w-md rounded-2xl border border-[#e7e5e4] bg-white p-8 text-center shadow-sm">
+          <p className="text-sm font-semibold tracking-[0.18em] text-[#9a3412] uppercase">
             {t("pendingEyebrow")}
           </p>
           <h1 className="mt-4 text-3xl font-semibold tracking-tight text-zinc-950">

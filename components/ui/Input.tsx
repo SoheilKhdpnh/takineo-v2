@@ -9,7 +9,7 @@ export function Input({
   return (
     <input
       className={cn(
-        "w-full rounded-md border border-line bg-surface px-3 py-2.5 text-ink outline-none transition",
+        "min-h-11 w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-ink outline-none transition duration-200",
         "placeholder:text-ink-muted/70",
         "focus:border-primary",
         className,

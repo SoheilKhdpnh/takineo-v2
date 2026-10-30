@@ -23,15 +23,15 @@ export function TalkinuMark({
       viewBox="0 0 32 32"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={cn("size-9 shrink-0 text-[#c2410c]", className)}
+      className={cn("size-9 shrink-0 text-[#9a3412]", className)}
       role={labelled ? "img" : undefined}
       aria-hidden={labelled ? undefined : true}
       aria-label={title}
     >
       <rect width="32" height="32" rx="8" fill="currentColor" />
-      <rect x="14" y="6" width="12.5" height="9.5" rx="3.5" fill="#fed7aa" />
-      <rect x="5.5" y="11.5" width="18" height="12.5" rx="4" fill="#fffaf6" />
-      <path fill="#fffaf6" d="M8 23.5v4.4L13.2 23.5H8Z" />
+      <rect x="14" y="6" width="12.5" height="9.5" rx="3.5" fill="#f3e6c8" />
+      <rect x="5.5" y="11.5" width="18" height="12.5" rx="4" fill="#faf7f2" />
+      <path fill="#faf7f2" d="M8 23.5v4.4L13.2 23.5H8Z" />
     </svg>
   );
 }

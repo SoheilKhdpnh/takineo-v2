@@ -23,7 +23,7 @@ export function TeacherCard({
   return (
     <article
       className={cn(
-        "flex h-full flex-col overflow-hidden rounded-[1.35rem] border border-[#edddd4] bg-white shadow-[0_18px_40px_-34px_rgba(28,20,16,0.45)]",
+        "flex h-full flex-col overflow-hidden rounded-[1.35rem] border border-[#e7e5e4] bg-white shadow-[0_18px_40px_-34px_rgba(28,20,16,0.45)]",
         className,
       )}
     >
@@ -32,13 +32,13 @@ export function TeacherCard({
           name={teacher.name}
           image={teacher.image}
           size="md"
-          className="rounded-full bg-[#fff4ed] text-[#c2410c]"
+          className="rounded-full bg-[#f5efe6] text-[#9a3412]"
         />
 
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <h3 className="flex min-w-0 items-center gap-1.5 text-base font-semibold text-[#1c1410]">
+              <h3 className="flex min-w-0 items-center gap-1.5 text-base font-semibold text-[#1c1917]">
                 <span className="truncate">{teacher.name}</span>
                 <VerifiedIcon />
               </h3>
@@ -86,7 +86,7 @@ export function TeacherCard({
 
       <Link
         href={profileHref}
-        className="group relative mx-5 mt-4 block overflow-hidden rounded-2xl bg-[#fff4ed] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c2410c]"
+        className="group relative mx-5 mt-4 block overflow-hidden rounded-2xl bg-[#f5efe6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9a3412]"
       >
         <div className="relative aspect-[16/10]">
           {teacher.image ? (
@@ -98,14 +98,14 @@ export function TeacherCard({
               className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="absolute inset-0 bg-[linear-gradient(135deg,#fff4ed_0%,#fdba74_45%,#c2410c_100%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(135deg,#f5efe6_0%,#e8d5a3_45%,#9a3412_100%)]" />
           )}
-          <div className="absolute inset-0 bg-[#1c1410]/25 transition group-hover:bg-[#1c1410]/35" />
+          <div className="absolute inset-0 bg-[#1c1917]/25 transition group-hover:bg-[#1c1917]/35" />
           <span className="absolute start-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[0.7rem] font-semibold tracking-wide text-[#9a3412] uppercase">
             {t("introBadge")}
           </span>
           <span className="absolute inset-0 grid place-items-center">
-            <span className="grid size-12 place-items-center rounded-full bg-white/95 text-[#c2410c] shadow-lg transition group-hover:scale-105">
+            <span className="grid size-12 place-items-center rounded-full bg-white/95 text-[#9a3412] shadow-lg transition group-hover:scale-105">
               <PlayIcon />
             </span>
           </span>
@@ -116,7 +116,7 @@ export function TeacherCard({
       <div className="p-5 pt-4">
         <Link
           href={profileHref}
-          className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#c2410c] px-4 text-sm font-semibold text-white transition hover:bg-[#9a3412]"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#9a3412] px-4 text-sm font-semibold text-white transition hover:bg-[#7c2d12]"
         >
           {t("bookTrial")}
         </Link>
@@ -129,7 +129,7 @@ function VerifiedIcon() {
   return (
     <svg
       viewBox="0 0 20 20"
-      className="size-4 shrink-0 text-[#c2410c]"
+      className="size-4 shrink-0 text-[#9a3412]"
       aria-hidden="true"
     >
       <circle cx="10" cy="10" r="9" fill="currentColor" />

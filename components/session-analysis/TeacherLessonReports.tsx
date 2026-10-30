@@ -15,7 +15,7 @@ export async function TeacherLessonReports({
 
   return (
     <section id="lesson-reports" className="mt-6 scroll-mt-24">
-      <div className="rounded-2xl border border-[#edddd4] bg-white p-5 sm:p-6">
+      <div className="rounded-2xl border border-[#e7e5e4] bg-white p-5 sm:p-6">
         <h2 className="text-lg font-semibold text-zinc-950">{t("teacherTitle")}</h2>
         <p className="mt-2 text-sm leading-7 text-zinc-600">{t("teacherDescription")}</p>
         {reports.length === 0 ? (
@@ -23,7 +23,7 @@ export async function TeacherLessonReports({
         ) : (
           <ul className="mt-4 space-y-6">
             {reports.map(({ studentName, report }) => (
-              <li key={report.sessionId} className="border-t border-[#edddd4] pt-4">
+              <li key={report.sessionId} className="border-t border-[#e7e5e4] pt-4">
                 <p className="text-sm font-semibold text-zinc-950">
                   {studentName} · {new Date(report.startAt).toLocaleDateString(locale)}
                 </p>

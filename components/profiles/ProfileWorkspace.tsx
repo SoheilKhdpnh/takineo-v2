@@ -170,7 +170,7 @@ export function ProfilePreviewCard({
   return (
     <section
       data-testid="profile-preview"
-      className="rounded-lg border border-line bg-surface p-5 shadow-[0_18px_50px_-36px_rgba(20,34,31,0.35)]"
+      className="rounded-lg border border-line bg-surface p-5 shadow-[0_18px_50px_-36px_rgba(28,25,23,0.35)]"
     >
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
         {title}
@@ -188,7 +188,7 @@ export function ProfileSaveBar({
   disabled: boolean;
 }) {
   return (
-    <div className="border-t border-line bg-surface pt-4 xl:sticky xl:bottom-4 xl:z-10 xl:rounded-lg xl:border xl:p-4 xl:shadow-[0_18px_50px_-36px_rgba(20,34,31,0.45)] xl:backdrop-blur">
+    <div className="border-t border-line bg-surface pt-4 xl:sticky xl:bottom-4 xl:z-10 xl:rounded-lg xl:border xl:p-4 xl:shadow-[0_18px_50px_-36px_rgba(28,25,23,0.45)]">
       <Button type="submit" size="lg" disabled={disabled} className="w-full sm:w-auto">
         {label}
       </Button>

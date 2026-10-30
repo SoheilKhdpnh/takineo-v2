@@ -38,7 +38,7 @@ export default async function ForgotPasswordPage({
         <p className="mt-3 text-sm leading-6 text-zinc-600">
           {t("forgotPasswordDescription")}
         </p>
-        <p className="mt-6 rounded-2xl border border-[#edddd4] bg-white px-4 py-3 text-sm leading-6 text-zinc-700">
+        <p className="mt-6 rounded-2xl border border-[#e7e5e4] bg-white px-4 py-3 text-sm leading-6 text-zinc-700">
           {t("forgotPasswordSoon")}
         </p>
         <p className="mt-6 text-sm text-zinc-600">

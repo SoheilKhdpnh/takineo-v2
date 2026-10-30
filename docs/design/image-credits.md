@@ -6,8 +6,8 @@ Unsplash and Pexels were evaluated first. Direct CDN downloads from those hosts 
 
 | File | Use | Source | License |
 |---|---|---|---|
-| `public/images/home/hero-conversation.webp` | Homepage hero | Cursor GenerateImage, 2026-09-10, from `talkinu-hero-conversation.png` | Original work commissioned for Talkinu |
-| `public/images/home/supporting-conversation.webp` | Homepage value-prop section | Cursor GenerateImage, 2026-09-10, from `talkinu-supporting-conversation.png` | Original work commissioned for Talkinu |
+| `public/images/home/hero-conversation.webp` | Homepage hero | Supplied for the Talkinu homepage, 2026-10-30. WebP at quality 82, 961×809. | Original work for Talkinu |
+| `public/images/home/supporting-conversation.webp` | Homepage value-prop section | Supplied for the Talkinu homepage, 2026-10-30. WebP at quality 82, 961×809. | Original work for Talkinu |
 | `public/images/blog/fifteen-minutes.webp` | Blog cover | Cursor GenerateImage, 2026-09-10, from `talkinu-blog-speaking.webp` | Original work commissioned for Talkinu |
 | `public/images/blog/ai-assists.webp` | Blog cover | Cursor GenerateImage, 2026-09-10, from `talkinu-blog-ai-teacher.webp` | Original work commissioned for Talkinu |
 | `public/images/blog/session-feedback.webp` | Blog cover | Cursor GenerateImage, 2026-09-10, from `talkinu-blog-feedback.webp` | Original work commissioned for Talkinu |

@@ -1,8 +1,8 @@
 export const authInputClassName =
-  "w-full rounded-xl border border-zinc-300 bg-white px-3 py-2.5 text-zinc-950 outline-none transition focus:border-zinc-950";
+  "min-h-11 w-full rounded-lg border border-[#e7e5e4] bg-white px-3 py-2.5 text-[#1c1917] outline-none transition duration-200 placeholder:text-[#57534e] focus:border-[#9a3412]";
 
 export const authPrimaryButtonClassName =
-  "rounded-xl bg-[#c2410c] px-4 py-3 font-medium text-white transition hover:bg-[#9a3412] disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-lg bg-[#9a3412] px-4 py-3 font-semibold text-white transition duration-200 hover:bg-[#7c2d12] disabled:cursor-not-allowed disabled:opacity-60";
 
 export const authSecondaryButtonClassName =
-  "rounded-xl border border-[#edddd4] bg-white px-4 py-3 font-medium text-zinc-900 transition hover:bg-[#fff4ed] disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-lg border border-[#e7e5e4] bg-white px-4 py-3 font-semibold text-[#1c1917] transition duration-200 hover:border-[#9a3412] hover:bg-[#f5efe6] disabled:cursor-not-allowed disabled:opacity-60";

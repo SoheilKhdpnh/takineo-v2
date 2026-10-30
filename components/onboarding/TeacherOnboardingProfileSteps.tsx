@@ -15,8 +15,8 @@ import {
 import type { TeacherOnboardingPanelProps } from "@/components/onboarding/teacher-onboarding-types";
 
 const PHOTO_EXAMPLES = [
-  { label: "A", className: "bg-[#fed7aa]" },
-  { label: "B", className: "bg-[#fdba74]" },
+  { label: "A", className: "bg-[#f3e6c8]" },
+  { label: "B", className: "bg-[#e8d5a3]" },
   { label: "C", className: "bg-[#fb923c]" },
   { label: "D", className: "bg-[#f97316]" },
 ] as const;
@@ -112,8 +112,8 @@ export function TeacherOnboardingProfileSteps({
         <section className="space-y-5">
           <h1 className="text-3xl font-semibold tracking-tight text-zinc-950">{t("photoTitle")}</h1>
           <p className="text-sm leading-6 text-zinc-600">{t("photoDescription")}</p>
-          <div className="flex items-center gap-4 rounded-2xl border border-[#edddd4] bg-white p-4">
-            <div className="size-16 overflow-hidden rounded-full bg-[#fff4ed]">
+          <div className="flex items-center gap-4 rounded-2xl border border-[#e7e5e4] bg-white p-4">
+            <div className="size-16 overflow-hidden rounded-full bg-[#f5efe6]">
               {draft.photoDataUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={draft.photoDataUrl} alt="" className="size-full object-cover" />
@@ -147,7 +147,7 @@ export function TeacherOnboardingProfileSteps({
               }}
             />
           </label>
-          <div className="rounded-2xl border border-[#edddd4] bg-white p-5">
+          <div className="rounded-2xl border border-[#e7e5e4] bg-white p-5">
             <p className="font-semibold text-zinc-950">{t("photoNeedsTitle")}</p>
             <div className="mt-4 flex gap-3">
               {PHOTO_EXAMPLES.map((example) => (
@@ -182,13 +182,13 @@ export function TeacherOnboardingProfileSteps({
               type="checkbox"
               checked={draft.noCertificate}
               onChange={(event) => updateDraft({ noCertificate: event.target.checked })}
-              className="size-4 rounded border-zinc-300 text-[#c2410c]"
+              className="size-4 rounded border-zinc-300 text-[#9a3412]"
             />
             {t("noCertificate")}
           </label>
           {!draft.noCertificate
             ? draft.certificates.map((certificate) => (
-                <div key={certificate.id} className="space-y-3 rounded-2xl border border-[#edddd4] bg-white p-4">
+                <div key={certificate.id} className="space-y-3 rounded-2xl border border-[#e7e5e4] bg-white p-4">
                   <div className="flex items-start justify-between gap-3">
                     <label className="block min-w-0 flex-1 space-y-2 text-sm font-medium">
                       {t("subject")}
@@ -277,7 +277,7 @@ export function TeacherOnboardingProfileSteps({
               {t("addCertificate")}
             </button>
           ) : null}
-          <p className="rounded-2xl bg-[#fff4ed] px-4 py-3 text-sm leading-6 text-[#9a3412]">
+          <p className="rounded-2xl bg-[#f5efe6] px-4 py-3 text-sm leading-6 text-[#9a3412]">
             {t("certWarning")}
           </p>
         </section>
@@ -292,13 +292,13 @@ export function TeacherOnboardingProfileSteps({
               type="checkbox"
               checked={draft.noEducation}
               onChange={(event) => updateDraft({ noEducation: event.target.checked })}
-              className="size-4 rounded border-zinc-300 text-[#c2410c]"
+              className="size-4 rounded border-zinc-300 text-[#9a3412]"
             />
             {t("noEducation")}
           </label>
           {!draft.noEducation
             ? draft.education.map((item) => (
-                <div key={item.id} className="space-y-3 rounded-2xl border border-[#edddd4] bg-white p-4">
+                <div key={item.id} className="space-y-3 rounded-2xl border border-[#e7e5e4] bg-white p-4">
                   <label className="block space-y-2 text-sm font-medium">
                     {t("university")}
                     <input
@@ -409,7 +409,7 @@ export function TeacherOnboardingProfileSteps({
                       </select>
                     </label>
                   </div>
-                  <div className="rounded-2xl bg-[#fff4ed] p-4">
+                  <div className="rounded-2xl bg-[#f5efe6] p-4">
                     <p className="text-sm font-semibold text-zinc-950">{t("diplomaBadgeTitle")}</p>
                     <p className="mt-1 text-sm leading-6 text-zinc-600">{t("diplomaBadgeBody")}</p>
                     <label className={`${authSecondaryButtonClassName} mt-3 block cursor-pointer text-center text-sm`}>

@@ -18,8 +18,8 @@ export function TeachersNavLink() {
       className={cn(
         "hidden min-h-10 items-center rounded-md px-3 text-sm font-semibold sm:inline-flex",
         active
-          ? "text-[#c2410c] underline decoration-[#c2410c] decoration-2 underline-offset-[0.85rem]"
-          : "text-ink hover:bg-[#fff4ed]",
+          ? "text-[#9a3412] underline decoration-[#9a3412] decoration-2 underline-offset-[0.85rem]"
+          : "text-ink hover:bg-[#f5efe6]",
       )}
     >
       {t("teachers")}

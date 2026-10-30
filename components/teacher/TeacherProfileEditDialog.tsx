@@ -33,7 +33,7 @@ function DialogSection({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-4 rounded-2xl border border-[#edddd4] bg-white p-5"
+      className="scroll-mt-4 rounded-2xl border border-[#e7e5e4] bg-white p-5"
     >
       <h3
         id={`${id}-title`}
@@ -99,10 +99,10 @@ export function TeacherProfileEditDialog({
           onClose();
         }
       }}
-      className="m-auto max-h-[92vh] w-[min(46rem,calc(100vw-1.5rem))] overflow-hidden rounded-[1.75rem] border border-[#edddd4] bg-[#fffaf6] p-0 text-ink shadow-[0_40px_120px_-40px_rgba(28,20,16,0.6)] backdrop:bg-[#1c1410]/45 backdrop:backdrop-blur-[2px]"
+      className="m-auto max-h-[92vh] w-[min(46rem,calc(100vw-1.5rem))] overflow-hidden rounded-[1.75rem] border border-[#e7e5e4] bg-[#faf7f2] p-0 text-ink shadow-[0_40px_120px_-40px_rgba(28,20,16,0.6)] backdrop:bg-[#1c1917]/45 backdrop:backdrop-blur-[2px]"
     >
       <div className="flex max-h-[92vh] flex-col">
-        <header className="flex items-start justify-between gap-4 border-b border-[#edddd4] bg-white px-6 py-5">
+        <header className="flex items-start justify-between gap-4 border-b border-[#e7e5e4] bg-white px-6 py-5">
           <div>
             <h2
               id="teacher-edit-title"
@@ -118,7 +118,7 @@ export function TeacherProfileEditDialog({
             type="button"
             aria-label={t("editorClose")}
             onClick={onClose}
-            className="grid size-9 shrink-0 place-items-center rounded-xl text-zinc-500 transition hover:bg-[#fff4ed] hover:text-[#9a3412]"
+            className="grid size-9 shrink-0 place-items-center rounded-xl text-zinc-500 transition hover:bg-[#f5efe6] hover:text-[#9a3412]"
           >
             <CloseIcon />
           </button>
@@ -130,7 +130,7 @@ export function TeacherProfileEditDialog({
             title={t("editorPhotosTitle")}
             description={t("editorPhotosDescription")}
           >
-            <div className="overflow-hidden rounded-xl border border-[#edddd4]">
+            <div className="overflow-hidden rounded-xl border border-[#e7e5e4]">
               <div className="relative h-28">
                 <Image
                   src={TEACHER_DEFAULT_COVER}
@@ -140,8 +140,8 @@ export function TeacherProfileEditDialog({
                   className="object-cover"
                 />
               </div>
-              <div className="flex flex-wrap items-center gap-4 bg-[#fffaf6] px-4 py-3">
-                <span className="relative -mt-10 grid size-16 place-items-center overflow-hidden rounded-full border-4 border-white bg-[#fff4ed] text-xl font-semibold text-[#c2410c]">
+              <div className="flex flex-wrap items-center gap-4 bg-[#faf7f2] px-4 py-3">
+                <span className="relative -mt-10 grid size-16 place-items-center overflow-hidden rounded-full border-4 border-white bg-[#f5efe6] text-xl font-semibold text-[#9a3412]">
                   {userImage ? (
                     // Better Auth profile images may come from arbitrary provider URLs.
                     // eslint-disable-next-line @next/next/no-img-element
@@ -161,7 +161,7 @@ export function TeacherProfileEditDialog({
                     type="button"
                     disabled
                     aria-describedby="teacher-edit-photos-pending"
-                    className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#edddd4] bg-white px-3 text-sm font-semibold text-zinc-700 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#e7e5e4] bg-white px-3 text-sm font-semibold text-zinc-700 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <CameraIcon className="size-4" />
                     {t("changeProfilePhoto")}
@@ -170,7 +170,7 @@ export function TeacherProfileEditDialog({
                     type="button"
                     disabled
                     aria-describedby="teacher-edit-photos-pending"
-                    className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#edddd4] bg-white px-3 text-sm font-semibold text-zinc-700 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#e7e5e4] bg-white px-3 text-sm font-semibold text-zinc-700 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <CameraIcon className="size-4" />
                     {t("changeCoverPhoto")}
@@ -180,7 +180,7 @@ export function TeacherProfileEditDialog({
             </div>
             <p
               id="teacher-edit-photos-pending"
-              className="mt-3 rounded-xl bg-[#fff4ed] px-3 py-2 text-xs leading-5 text-[#9a3412]"
+              className="mt-3 rounded-xl bg-[#f5efe6] px-3 py-2 text-xs leading-5 text-[#9a3412]"
             >
               {t("photosPending")}
             </p>
@@ -198,7 +198,7 @@ export function TeacherProfileEditDialog({
                 initialValue={initialValue}
               />
             ) : (
-              <p className="rounded-xl border border-[#edddd4] bg-[#fffaf6] px-4 py-3 text-sm leading-6 text-zinc-600">
+              <p className="rounded-xl border border-[#e7e5e4] bg-[#faf7f2] px-4 py-3 text-sm leading-6 text-zinc-600">
                 {t("readOnlyNotice")}
               </p>
             )}
@@ -209,7 +209,7 @@ export function TeacherProfileEditDialog({
             title={t("editorCredentialsTitle")}
             description={t("editorCredentialsDescription")}
           >
-            <p className="rounded-xl bg-[#fff4ed] px-3 py-2 text-xs leading-5 text-[#9a3412]">
+            <p className="rounded-xl bg-[#f5efe6] px-3 py-2 text-xs leading-5 text-[#9a3412]">
               {t("credentialsPending")}
             </p>
           </DialogSection>

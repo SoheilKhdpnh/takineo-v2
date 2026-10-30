@@ -142,14 +142,14 @@ export function StudentAiChatPanel() {
     <section
       id="ai-chat"
       aria-labelledby="student-ai-chat-heading"
-      className="scroll-mt-24 overflow-hidden rounded-[1.75rem] border border-[#edddd4] bg-white shadow-[0_24px_60px_-42px_rgba(28,20,16,0.45)]"
+      className="scroll-mt-24 overflow-hidden rounded-[1.75rem] border border-[#e7e5e4] bg-white shadow-[0_24px_60px_-42px_rgba(28,20,16,0.45)]"
     >
-      <header className="flex items-start gap-4 border-b border-[#edddd4] bg-[linear-gradient(135deg,#fff4ed_0%,#fffaf6_55%,#ffffff_100%)] px-5 py-5 sm:px-6">
-        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#c2410c] text-white shadow-[0_12px_28px_-16px_rgba(194,65,12,0.9)]">
+      <header className="flex items-start gap-4 border-b border-[#e7e5e4] bg-[linear-gradient(135deg,#f5efe6_0%,#faf7f2_55%,#ffffff_100%)] px-5 py-5 sm:px-6">
+        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#9a3412] text-white shadow-[0_12px_28px_-16px_rgba(154,52,18,0.9)]">
           <ChatIcon />
         </span>
         <div>
-          <p className="text-xs font-semibold tracking-[0.14em] text-[#c2410c] uppercase">
+          <p className="text-xs font-semibold tracking-[0.14em] text-[#9a3412] uppercase">
             {t("eyebrow")}
           </p>
           <h2
@@ -166,7 +166,7 @@ export function StudentAiChatPanel() {
 
       {available === false ? (
         <div className="px-5 py-8 sm:px-6">
-          <div className="rounded-2xl border border-dashed border-[#e7c9b6] bg-[#fffaf6] px-4 py-6 text-sm leading-6 text-zinc-600">
+          <div className="rounded-2xl border border-dashed border-[#d6d3d1] bg-[#faf7f2] px-4 py-6 text-sm leading-6 text-zinc-600">
             {t("unavailable")}
           </div>
         </div>
@@ -177,7 +177,7 @@ export function StudentAiChatPanel() {
             className="max-h-[22rem] space-y-3 overflow-y-auto px-5 py-5 sm:px-6"
           >
             {messages.length === 0 ? (
-              <div className="rounded-2xl bg-[#fffaf6] px-4 py-5 text-sm leading-6 text-zinc-600 ring-1 ring-[#edddd4]">
+              <div className="rounded-2xl bg-[#faf7f2] px-4 py-5 text-sm leading-6 text-zinc-600 ring-1 ring-[#e7e5e4]">
                 <p className="font-semibold text-zinc-900">{t("starterTitle")}</p>
                 <ul className="mt-3 space-y-2">
                   {[t("starterOne"), t("starterTwo"), t("starterThree")].map(
@@ -187,7 +187,7 @@ export function StudentAiChatPanel() {
                           type="button"
                           disabled={available !== true || sending}
                           onClick={() => setDraft(prompt)}
-                          className="w-full rounded-xl bg-white px-3 py-2.5 text-start text-sm text-zinc-700 ring-1 ring-[#edddd4] transition hover:bg-[#fff4ed] hover:text-[#9a3412] disabled:opacity-50"
+                          className="w-full rounded-xl bg-white px-3 py-2.5 text-start text-sm text-zinc-700 ring-1 ring-[#e7e5e4] transition hover:bg-[#f5efe6] hover:text-[#9a3412] disabled:opacity-50"
                         >
                           {prompt}
                         </button>
@@ -203,8 +203,8 @@ export function StudentAiChatPanel() {
                   className={cn(
                     "max-w-[90%] rounded-2xl px-4 py-3 text-sm leading-6",
                     message.role === "user"
-                      ? "ms-auto bg-[#c2410c] text-white"
-                      : "me-auto bg-[#fffaf6] text-zinc-800 ring-1 ring-[#edddd4]",
+                      ? "ms-auto bg-[#9a3412] text-white"
+                      : "me-auto bg-[#faf7f2] text-zinc-800 ring-1 ring-[#e7e5e4]",
                   )}
                 >
                   {message.content}
@@ -213,7 +213,7 @@ export function StudentAiChatPanel() {
             )}
 
             {sending ? (
-              <p className="text-xs font-medium text-[#c2410c]">{t("thinking")}</p>
+              <p className="text-xs font-medium text-[#9a3412]">{t("thinking")}</p>
             ) : null}
           </div>
 
@@ -228,7 +228,7 @@ export function StudentAiChatPanel() {
 
           <form
             onSubmit={(event) => void sendMessage(event)}
-            className="border-t border-[#edddd4] bg-[#fffaf6] px-5 py-4 sm:px-6"
+            className="border-t border-[#e7e5e4] bg-[#faf7f2] px-5 py-4 sm:px-6"
           >
             <label className="sr-only" htmlFor="student-ai-chat-input">
               {t("inputLabel")}
@@ -243,7 +243,7 @@ export function StudentAiChatPanel() {
                 maxLength={4000}
                 disabled={sending || available !== true}
                 placeholder={t("placeholder")}
-                className="min-h-20 flex-1 resize-y rounded-2xl border border-[#edddd4] bg-white px-3 py-2.5 text-sm text-zinc-950 outline-none transition placeholder:text-zinc-400 focus:border-[#c2410c] focus:ring-2 focus:ring-[#c2410c]/15 disabled:opacity-60"
+                className="min-h-20 flex-1 resize-y rounded-2xl border border-[#e7e5e4] bg-white px-3 py-2.5 text-sm text-zinc-950 outline-none transition placeholder:text-zinc-400 focus:border-[#9a3412] focus:ring-2 focus:ring-[#9a3412]/15 disabled:opacity-60"
               />
               <button
                 type="submit"
@@ -252,7 +252,7 @@ export function StudentAiChatPanel() {
                   available !== true ||
                   draft.trim().length === 0
                 }
-                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-[#c2410c] px-5 text-sm font-semibold text-white transition hover:bg-[#9a3412] disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-[#9a3412] px-5 text-sm font-semibold text-white transition hover:bg-[#7c2d12] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {sending ? t("sending") : t("send")}
               </button>

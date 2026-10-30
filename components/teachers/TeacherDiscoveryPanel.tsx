@@ -273,18 +273,18 @@ export function TeacherDiscoveryPanel({
             <div
               key={index}
               aria-hidden="true"
-              className="min-h-80 animate-pulse rounded-[1.35rem] border border-[#edddd4] bg-white p-5 motion-reduce:animate-none"
+              className="min-h-80 animate-pulse rounded-[1.35rem] border border-[#e7e5e4] bg-white p-5 motion-reduce:animate-none"
             >
               <div className="flex gap-3">
-                <div className="size-14 rounded-full bg-[#fff4ed]" />
+                <div className="size-14 rounded-full bg-[#f5efe6]" />
                 <div className="flex-1 space-y-2 pt-1">
-                  <div className="h-4 w-2/5 rounded-full bg-[#fff4ed]" />
-                  <div className="h-3 w-3/5 rounded-full bg-[#fff4ed]" />
+                  <div className="h-4 w-2/5 rounded-full bg-[#f5efe6]" />
+                  <div className="h-3 w-3/5 rounded-full bg-[#f5efe6]" />
                 </div>
               </div>
-              <div className="mt-5 h-16 rounded-xl bg-[#fff4ed]" />
-              <div className="mt-4 aspect-[16/10] rounded-2xl bg-[#fff4ed]" />
-              <div className="mt-4 h-11 rounded-xl bg-[#fff4ed]" />
+              <div className="mt-5 h-16 rounded-xl bg-[#f5efe6]" />
+              <div className="mt-4 aspect-[16/10] rounded-2xl bg-[#f5efe6]" />
+              <div className="mt-4 h-11 rounded-xl bg-[#f5efe6]" />
             </div>
           ))}
         </div>
@@ -319,8 +319,8 @@ export function TeacherDiscoveryPanel({
 
     if (teachers.length === 0) {
       return (
-        <div className="rounded-[1.35rem] border border-dashed border-[#edddd4] bg-white px-6 py-12 text-center sm:px-10">
-          <h3 className="text-xl font-semibold text-[#1c1410]">
+        <div className="rounded-[1.35rem] border border-dashed border-[#e7e5e4] bg-white px-6 py-12 text-center sm:px-10">
+          <h3 className="text-xl font-semibold text-[#1c1917]">
             {t("emptyTitle")}
           </h3>
           <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-zinc-600">
@@ -332,8 +332,8 @@ export function TeacherDiscoveryPanel({
 
     if (visibleTeachers.length === 0) {
       return (
-        <div className="rounded-[1.35rem] border border-dashed border-[#edddd4] bg-white px-6 py-12 text-center">
-          <h3 className="text-xl font-semibold text-[#1c1410]">
+        <div className="rounded-[1.35rem] border border-dashed border-[#e7e5e4] bg-white px-6 py-12 text-center">
+          <h3 className="text-xl font-semibold text-[#1c1917]">
             {t("filterEmptyTitle")}
           </h3>
           <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-zinc-600">
@@ -420,7 +420,7 @@ export function TeacherDiscoveryPanel({
               ))}
             </div>
 
-            <label className="inline-flex min-h-10 items-center gap-2 self-start rounded-full border border-[#edddd4] bg-white pe-3 ps-3 text-sm font-medium text-zinc-700 lg:self-auto">
+            <label className="inline-flex min-h-10 items-center gap-2 self-start rounded-full border border-[#e7e5e4] bg-white pe-3 ps-3 text-sm font-medium text-zinc-700 lg:self-auto">
               <SortIcon />
               <span className="text-zinc-500">{t("sortByLabel")}</span>
               <select
@@ -429,7 +429,7 @@ export function TeacherDiscoveryPanel({
                 onChange={(event) =>
                   setSortBy(event.target.value as SortOption)
                 }
-                className="max-w-[11rem] appearance-none border-0 bg-transparent py-2 pe-5 text-sm font-semibold text-[#1c1410] outline-none"
+                className="max-w-[11rem] appearance-none border-0 bg-transparent py-2 pe-5 text-sm font-semibold text-[#1c1917] outline-none"
                 style={{
                   backgroundImage:
                     "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%2371717a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 20 20'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E\")",
@@ -502,8 +502,8 @@ function FilterTag({
       className={cn(
         "inline-flex min-h-10 items-center rounded-full border px-3.5 text-sm font-semibold transition",
         pressed
-          ? "border-[#c2410c] bg-[#c2410c] text-white shadow-[0_10px_24px_-16px_rgba(194,65,12,0.9)]"
-          : "border-[#edddd4] bg-white text-[#1c1410] hover:border-[#fdba74] hover:bg-[#fff4ed]",
+          ? "border-[#9a3412] bg-[#9a3412] text-white shadow-[0_10px_24px_-16px_rgba(154,52,18,0.9)]"
+          : "border-[#e7e5e4] bg-white text-[#1c1917] hover:border-[#e8d5a3] hover:bg-[#f5efe6]",
       )}
     >
       <span aria-hidden="true" className="me-1 font-bold opacity-80">

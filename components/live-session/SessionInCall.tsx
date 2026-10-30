@@ -465,13 +465,13 @@ export function SessionInCall({
               counterpartName={counterpartName}
               onSend={onSendChat}
               onClose={closeChat}
-              className="fixed inset-x-0 bottom-0 z-30 h-[70dvh] rounded-b-none shadow-[0_-18px_50px_-30px_rgba(20,34,31,0.45)] lg:static lg:z-auto lg:h-auto lg:max-h-[calc(100dvh-12rem)] lg:rounded-b-lg lg:shadow-none"
+              className="fixed inset-x-0 bottom-0 z-30 h-[70dvh] rounded-b-none shadow-[0_-18px_50px_-30px_rgba(28,25,23,0.45)] lg:static lg:z-auto lg:h-auto lg:max-h-[calc(100dvh-12rem)] lg:rounded-b-lg lg:shadow-none"
             />
           ) : null}
         </div>
 
         <div className="pointer-events-none sticky bottom-0 mt-6 flex justify-center pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-          <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 rounded-full border border-line bg-surface/90 px-3 py-2 opacity-90 shadow-[0_18px_50px_-36px_rgba(20,34,31,0.35)] backdrop-blur-sm transition hover:opacity-100 focus-within:opacity-100">
+          <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 rounded-full border border-line bg-surface px-3 py-2 shadow-[0_18px_50px_-36px_rgba(28,25,23,0.35)] transition">
             <Button
               variant="secondary"
               size="sm"

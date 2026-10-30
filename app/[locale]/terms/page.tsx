@@ -41,9 +41,9 @@ export default async function TermsPage({ params }: TermsPageProps) {
   });
 
   return (
-    <main className="min-h-screen bg-[#fffaf6] px-4 py-16">
+    <main className="min-h-screen bg-[#faf7f2] px-4 py-16">
       <article className="mx-auto w-full max-w-3xl">
-        <p className="text-sm font-semibold tracking-[0.18em] text-[#c2410c] uppercase">
+        <p className="text-sm font-semibold tracking-[0.18em] text-[#9a3412] uppercase">
           {t("brand")}
         </p>
         <h1 className="mt-4 text-4xl font-semibold tracking-tight text-zinc-950">

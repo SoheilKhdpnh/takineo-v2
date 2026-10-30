@@ -98,8 +98,8 @@ export function RoleSelectionForm() {
                 "rounded-2xl border p-5 text-start transition",
                 "disabled:cursor-not-allowed disabled:opacity-60",
                 isSelected
-                  ? "border-[#c2410c] bg-[#c2410c] text-white"
-                  : "border-[#edddd4] bg-white text-zinc-950 hover:border-[#c2410c]",
+                  ? "border-[#9a3412] bg-[#9a3412] text-white"
+                  : "border-[#e7e5e4] bg-white text-zinc-950 hover:border-[#9a3412]",
               ].join(" ")}
             >
               <span className="block text-lg font-semibold">

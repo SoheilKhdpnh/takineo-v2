@@ -88,25 +88,25 @@ export default async function HomePage({
         imageAlt={t("supportingImageAlt")}
       />
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
         <h2 className="text-2xl text-ink sm:text-3xl">{t("browseTitle")}</h2>
         <p className="mt-3 max-w-2xl text-ink-muted">{t("browseDescription")}</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/teachers"
-            className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white"
+            className="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-primary px-4 text-sm font-semibold text-white transition duration-200 hover:bg-primary-hover"
           >
             {t("browseAll")}
           </Link>
           <Link
             href="/teachers"
-            className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink"
+            className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-line bg-surface px-4 text-sm font-semibold text-ink transition duration-200 hover:border-primary"
           >
             {t("browseSpeaking")}
           </Link>
           <Link
             href="/teachers"
-            className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink"
+            className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-line bg-surface px-4 text-sm font-semibold text-ink transition duration-200 hover:border-primary"
           >
             {t("browsePersianFirst")}
           </Link>

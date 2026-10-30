@@ -28,10 +28,10 @@ export function AuthSplitLayout({
   const useQuotes = aside === "quotes";
 
   return (
-    <main className="grid min-h-dvh bg-[#fffaf6] lg:grid-cols-[minmax(24rem,32rem)_1fr]">
+    <main className="grid min-h-dvh bg-[#faf7f2] lg:grid-cols-[minmax(24rem,32rem)_1fr]">
       <div className="relative isolate h-28 shrink-0 overflow-hidden sm:h-36 lg:hidden">
         {useQuotes ? (
-          <div className="absolute inset-0 bg-gradient-to-br from-[#9a3412] via-[#c2410c] to-[#1c1410]" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#7c2d12] via-[#9a3412] to-[#1c1917]" />
         ) : (
           <Image
             src="/images/auth-signup-background.png"
@@ -42,7 +42,7 @@ export function AuthSplitLayout({
             className="object-cover"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#fffaf6] via-black/20 to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#faf7f2] via-black/20 to-black/30" />
         <TalkinuWordmark
           brand={brand}
           className="absolute bottom-3 start-5"
@@ -51,18 +51,18 @@ export function AuthSplitLayout({
         />
       </div>
 
-      <section className="relative z-10 flex min-h-0 flex-col justify-start bg-[#fffaf6] px-4 py-6 sm:px-10 sm:py-10 lg:min-h-dvh lg:justify-center lg:py-16">
+      <section className="relative z-10 flex min-h-0 flex-col justify-start bg-[#faf7f2] px-4 py-6 sm:px-10 sm:py-10 lg:min-h-dvh lg:justify-center lg:py-16">
         <TalkinuWordmark
           brand={brand}
           className="mb-6 hidden lg:inline-flex"
-          textClassName="text-sm font-semibold tracking-[0.12em] text-[#c2410c] uppercase"
+          textClassName="text-sm font-semibold tracking-[0.12em] text-[#9a3412] uppercase"
         />
         {children}
       </section>
 
       <aside className="relative hidden min-h-dvh overflow-hidden lg:block">
         {useQuotes ? (
-          <div className="flex h-full flex-col justify-end bg-gradient-to-br from-[#7c2d12] via-[#c2410c] to-[#1c1410] p-10 text-white">
+          <div className="flex h-full flex-col justify-end bg-gradient-to-br from-[#7c2d12] via-[#9a3412] to-[#1c1917] p-10 text-white">
             <p className="max-w-md text-3xl font-semibold tracking-tight text-balance">
               {photoTitle}
             </p>
@@ -73,7 +73,7 @@ export function AuthSplitLayout({
               {quotes.map((quote) => (
                 <li
                   key={quote.text}
-                  className="max-w-md rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm"
+                  className="max-w-md rounded-2xl border border-white/20 bg-[#1c1917]/80 p-5"
                 >
                   <p className="text-base leading-7 text-white/95">
                     “{quote.text}”

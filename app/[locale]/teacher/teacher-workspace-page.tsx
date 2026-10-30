@@ -58,8 +58,8 @@ export async function TeacherWorkspacePage({
   if (!profileCompleted && canEdit) {
     return (
       <main className="px-4 py-8 sm:px-6 lg:px-8">
-        <section className="mx-auto w-full max-w-2xl rounded-2xl border border-[#edddd4] bg-white p-6 sm:p-10">
-          <p className="text-sm font-semibold tracking-[0.14em] text-[#c2410c] uppercase">
+        <section className="mx-auto w-full max-w-2xl rounded-2xl border border-[#e7e5e4] bg-white p-6 sm:p-10">
+          <p className="text-sm font-semibold tracking-[0.14em] text-[#9a3412] uppercase">
             {t("eyebrow")}
           </p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-950">
@@ -111,10 +111,10 @@ export async function TeacherWorkspacePage({
           {isApproved ? (
             <TeacherAvailabilityPanel />
           ) : (
-            <div className="flex flex-col gap-4 rounded-[1.75rem] border border-[#edddd4] bg-white p-6 sm:flex-row sm:items-center sm:p-8">
+            <div className="flex flex-col gap-4 rounded-[1.75rem] border border-[#e7e5e4] bg-white p-6 sm:flex-row sm:items-center sm:p-8">
               <span
                 aria-hidden="true"
-                className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#fff4ed] text-[#c2410c]"
+                className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#f5efe6] text-[#9a3412]"
               >
                 <CalendarIcon />
               </span>

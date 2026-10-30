@@ -42,7 +42,7 @@ const EXCEPTION_TYPES: AvailabilityExceptionType[] = [
 ];
 
 const fieldClassName =
-  "min-h-11 w-full rounded-xl border border-[#edddd4] bg-white px-3 text-sm text-zinc-950 outline-none transition focus:border-[#c2410c] focus:ring-2 focus:ring-[#c2410c]/15 disabled:opacity-60";
+  "min-h-11 w-full rounded-xl border border-[#e7e5e4] bg-white px-3 text-sm text-zinc-950 outline-none transition focus:border-[#9a3412] focus:ring-2 focus:ring-[#9a3412]/15 disabled:opacity-60";
 
 interface AvailabilityExceptionsEditorProps {
   exceptions: TeacherAvailabilityException[];
@@ -85,7 +85,7 @@ export function AvailabilityExceptionsEditor({
   return (
     <section
       aria-labelledby="availability-exceptions-heading"
-      className="rounded-2xl border border-[#edddd4] bg-[#fffaf6] p-5"
+      className="rounded-2xl border border-[#e7e5e4] bg-[#faf7f2] p-5"
     >
       <h3
         id="availability-exceptions-heading"
@@ -116,7 +116,7 @@ export function AvailabilityExceptionsEditor({
         <div
           role="group"
           aria-label={t("exceptionType")}
-          className="grid grid-cols-2 gap-1 rounded-xl bg-white p-1 ring-1 ring-[#edddd4]"
+          className="grid grid-cols-2 gap-1 rounded-xl bg-white p-1 ring-1 ring-[#e7e5e4]"
         >
           {EXCEPTION_TYPES.map((type) => (
             <button
@@ -128,8 +128,8 @@ export function AvailabilityExceptionsEditor({
               className={cn(
                 "min-h-9 rounded-lg text-sm font-semibold transition disabled:opacity-60",
                 draft.type === type
-                  ? "bg-[#c2410c] text-white shadow-sm"
-                  : "text-zinc-600 hover:bg-[#fff4ed] hover:text-[#9a3412]",
+                  ? "bg-[#9a3412] text-white shadow-sm"
+                  : "text-zinc-600 hover:bg-[#f5efe6] hover:text-[#9a3412]",
               )}
             >
               {type === "UNAVAILABLE"
@@ -260,7 +260,7 @@ export function AvailabilityExceptionsEditor({
         <button
           type="submit"
           disabled={formDisabled}
-          className="min-h-11 w-full rounded-xl bg-[#c2410c] px-4 text-sm font-semibold text-white transition hover:bg-[#9a3412] disabled:cursor-not-allowed disabled:opacity-50"
+          className="min-h-11 w-full rounded-xl bg-[#9a3412] px-4 text-sm font-semibold text-white transition hover:bg-[#7c2d12] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {creating
             ? t("creatingException")
@@ -268,18 +268,18 @@ export function AvailabilityExceptionsEditor({
         </button>
       </form>
 
-      <div className="mt-6 border-t border-[#edddd4] pt-5">
+      <div className="mt-6 border-t border-[#e7e5e4] pt-5">
         <div className="flex items-center justify-between gap-3">
           <h4 className="text-sm font-semibold text-zinc-950">
             {t("currentExceptions")}
           </h4>
-          <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[#9a3412] ring-1 ring-[#edddd4]">
+          <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[#9a3412] ring-1 ring-[#e7e5e4]">
             {exceptions.length}
           </span>
         </div>
 
         {exceptions.length === 0 ? (
-          <p className="mt-3 rounded-xl border border-dashed border-[#e7c9b6] px-4 py-5 text-center text-sm text-zinc-500">
+          <p className="mt-3 rounded-xl border border-dashed border-[#d6d3d1] px-4 py-5 text-center text-sm text-zinc-500">
             {t("noExceptions")}
           </p>
         ) : (
@@ -288,7 +288,7 @@ export function AvailabilityExceptionsEditor({
               (exception) => (
                 <li
                   key={exception.id}
-                  className="flex items-start gap-3 rounded-xl bg-white p-3 ring-1 ring-[#edddd4]"
+                  className="flex items-start gap-3 rounded-xl bg-white p-3 ring-1 ring-[#e7e5e4]"
                 >
                   <span
                     aria-hidden="true"
@@ -297,7 +297,7 @@ export function AvailabilityExceptionsEditor({
                       exception.type ===
                         "UNAVAILABLE"
                         ? "bg-zinc-400"
-                        : "bg-[#c2410c]",
+                        : "bg-[#9a3412]",
                     )}
                   />
                   <div className="min-w-0 flex-1">

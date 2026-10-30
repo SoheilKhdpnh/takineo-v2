@@ -45,7 +45,7 @@ export function TeacherDiscoveryHero({
   }
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#1c1410]">
+    <section className="relative isolate overflow-hidden bg-[#1c1917]">
       <Image
         src={TEACHER_DISCOVERY_HERO}
         alt=""
@@ -97,7 +97,7 @@ export function TeacherDiscoveryHero({
 
             <span
               aria-hidden="true"
-              className="hidden h-8 w-px bg-[#edddd4] sm:block"
+              className="hidden h-8 w-px bg-[#e7e5e4] sm:block"
             />
 
             <label
@@ -129,7 +129,7 @@ export function TeacherDiscoveryHero({
             <button
               type="submit"
               className={cn(
-                "inline-flex min-h-12 shrink-0 items-center justify-center rounded-xl bg-[#c2410c] px-7 text-sm font-semibold text-white transition hover:bg-[#9a3412]",
+                "inline-flex min-h-12 shrink-0 items-center justify-center rounded-xl bg-[#9a3412] px-7 text-sm font-semibold text-white transition hover:bg-[#7c2d12]",
                 "sm:rounded-full",
               )}
             >
@@ -149,7 +149,7 @@ function BookMarkIcon() {
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
-      className="size-5 shrink-0 text-[#c2410c]"
+      className="size-5 shrink-0 text-[#9a3412]"
       aria-hidden="true"
     >
       <path
@@ -168,7 +168,7 @@ function GlobeIcon() {
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"
-      className="size-5 shrink-0 text-[#c2410c]"
+      className="size-5 shrink-0 text-[#9a3412]"
       aria-hidden="true"
     >
       <circle cx="12" cy="12" r="8.5" />

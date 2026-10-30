@@ -86,8 +86,8 @@ export function SignInForm() {
 
   if (welcomeName) {
     return (
-      <div className="w-full max-w-md rounded-2xl border border-[#edddd4] bg-white p-8 text-center shadow-sm">
-        <p className="text-sm font-semibold tracking-[0.18em] text-[#c2410c] uppercase">
+      <div className="w-full max-w-md rounded-2xl border border-[#e7e5e4] bg-white p-8 text-center shadow-sm">
+        <p className="text-sm font-semibold tracking-[0.18em] text-[#9a3412] uppercase">
           {t("signInSuccessEyebrow")}
         </p>
         <h1 className="mt-4 text-3xl font-semibold tracking-tight text-zinc-950">
@@ -172,7 +172,7 @@ export function SignInForm() {
             type="checkbox"
             checked={rememberMe}
             onChange={(event) => setRememberMe(event.target.checked)}
-            className="mt-1 size-4 rounded border-zinc-300 text-[#c2410c]"
+            className="mt-1 size-4 rounded border-zinc-300 text-[#9a3412]"
           />
           <span>
             <span className="font-medium">{t("rememberMe")}</span>

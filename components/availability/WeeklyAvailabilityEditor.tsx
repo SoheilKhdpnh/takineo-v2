@@ -36,7 +36,7 @@ const TIME_OPTIONS = Array.from(
 );
 
 const timeSelectClassName =
-  "min-h-9 appearance-none rounded-lg border border-transparent bg-[#fffaf6] px-2 text-sm font-semibold text-zinc-900 tabular-nums outline-none transition hover:border-[#edddd4] focus:border-[#c2410c] focus:ring-2 focus:ring-[#c2410c]/15 disabled:opacity-60";
+  "min-h-9 appearance-none rounded-lg border border-transparent bg-[#faf7f2] px-2 text-sm font-semibold text-zinc-900 tabular-nums outline-none transition hover:border-[#e7e5e4] focus:border-[#9a3412] focus:ring-2 focus:ring-[#9a3412]/15 disabled:opacity-60";
 
 function TimeSelect({
   label,
@@ -162,7 +162,7 @@ export function WeeklyAvailabilityEditor({
               !dirty ||
               disabled
             }
-            className="min-h-10 rounded-xl px-4 text-sm font-semibold text-zinc-600 transition hover:bg-[#fff4ed] hover:text-[#9a3412] disabled:cursor-not-allowed disabled:opacity-40"
+            className="min-h-10 rounded-xl px-4 text-sm font-semibold text-zinc-600 transition hover:bg-[#f5efe6] hover:text-[#9a3412] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {t("resetWeekly")}
           </button>
@@ -173,7 +173,7 @@ export function WeeklyAvailabilityEditor({
               !dirty ||
               disabled
             }
-            className="min-h-10 rounded-xl bg-[#c2410c] px-5 text-sm font-semibold text-white shadow-[0_10px_24px_-14px_rgba(194,65,12,0.9)] transition hover:bg-[#9a3412] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+            className="min-h-10 rounded-xl bg-[#9a3412] px-5 text-sm font-semibold text-white shadow-[0_10px_24px_-14px_rgba(154,52,18,0.9)] transition hover:bg-[#7c2d12] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
           >
             {saving
               ? t("savingWeekly")
@@ -186,7 +186,7 @@ export function WeeklyAvailabilityEditor({
         {summary.map((item) => (
           <div
             key={item.label}
-            className="rounded-xl border border-[#edddd4] bg-[#fffaf6] px-3 py-2.5"
+            className="rounded-xl border border-[#e7e5e4] bg-[#faf7f2] px-3 py-2.5"
           >
             <dt className="text-xs font-medium text-zinc-500">
               {item.label}
@@ -201,7 +201,7 @@ export function WeeklyAvailabilityEditor({
       {dirty ? (
         <p
           role="status"
-          className="mt-4 rounded-xl bg-[#fff4ed] px-3 py-2 text-xs font-medium text-[#9a3412]"
+          className="mt-4 rounded-xl bg-[#f5efe6] px-3 py-2 text-xs font-medium text-[#9a3412]"
         >
           {t("unsavedChanges")}
         </p>
@@ -216,7 +216,7 @@ export function WeeklyAvailabilityEditor({
         </div>
       ) : null}
 
-      <ul className="mt-5 divide-y divide-[#f3e7df] overflow-hidden rounded-2xl border border-[#edddd4] bg-white">
+      <ul className="mt-5 divide-y divide-[#f3e7df] overflow-hidden rounded-2xl border border-[#e7e5e4] bg-white">
         {BOOKING_WEEKDAYS.map(
           (weekday) => {
             const dayRules =
@@ -240,7 +240,7 @@ export function WeeklyAvailabilityEditor({
                     className={cn(
                       "size-2 rounded-full",
                       dayHasActive
-                        ? "bg-[#c2410c]"
+                        ? "bg-[#9a3412]"
                         : "bg-zinc-300",
                     )}
                   />
@@ -269,7 +269,7 @@ export function WeeklyAvailabilityEditor({
                         className={cn(
                           "inline-flex items-center gap-1 rounded-xl border px-1.5 py-1 transition",
                           rule.isActive
-                            ? "border-[#f5c9ad] bg-[#fff4ed]"
+                            ? "border-[#f5c9ad] bg-[#f5efe6]"
                             : "border-zinc-200 bg-zinc-50 opacity-70",
                         )}
                       >
@@ -335,7 +335,7 @@ export function WeeklyAvailabilityEditor({
                           className={cn(
                             "relative ms-1 h-5 w-9 shrink-0 rounded-full transition disabled:opacity-50",
                             rule.isActive
-                              ? "bg-[#c2410c]"
+                              ? "bg-[#9a3412]"
                               : "bg-zinc-300",
                           )}
                         >
@@ -375,7 +375,7 @@ export function WeeklyAvailabilityEditor({
                     onAdd(weekday)
                   }
                   disabled={disabled}
-                  className="inline-flex min-h-9 items-center justify-center gap-1.5 justify-self-start rounded-xl border border-dashed border-[#e7c9b6] px-3 text-xs font-semibold text-[#9a3412] transition hover:border-[#c2410c] hover:bg-[#fff4ed] disabled:cursor-not-allowed disabled:opacity-50 sm:justify-self-end"
+                  className="inline-flex min-h-9 items-center justify-center gap-1.5 justify-self-start rounded-xl border border-dashed border-[#d6d3d1] px-3 text-xs font-semibold text-[#9a3412] transition hover:border-[#9a3412] hover:bg-[#f5efe6] disabled:cursor-not-allowed disabled:opacity-50 sm:justify-self-end"
                 >
                   <PlusIcon className="size-4" />
                   {t("addWindow")}

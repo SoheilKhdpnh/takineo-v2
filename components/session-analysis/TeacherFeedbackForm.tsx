@@ -49,7 +49,7 @@ export function TeacherFeedbackForm({
           required
           maxLength={4000}
           rows={4}
-          className="mt-1 w-full rounded-md border border-[#edddd4] px-3 py-2 text-sm"
+          className="mt-1 w-full rounded-md border border-[#e7e5e4] px-3 py-2 text-sm"
         />
       </label>
       <label className="block text-sm font-medium text-zinc-800">
@@ -58,7 +58,7 @@ export function TeacherFeedbackForm({
           value={focus}
           onChange={(event) => setFocus(event.target.value)}
           maxLength={1000}
-          className="mt-1 w-full rounded-md border border-[#edddd4] px-3 py-2 text-sm"
+          className="mt-1 w-full rounded-md border border-[#e7e5e4] px-3 py-2 text-sm"
         />
       </label>
       <button

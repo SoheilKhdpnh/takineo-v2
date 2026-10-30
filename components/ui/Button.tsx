@@ -46,7 +46,7 @@ export function Button({
     <button
       type={type}
       className={cn(
-        "inline-flex items-center justify-center rounded-md font-semibold transition",
+        "inline-flex cursor-pointer items-center justify-center rounded-lg font-semibold transition duration-200 ease-out",
         "disabled:cursor-not-allowed",
         variantClass[variant],
         sizeClass[size],
@@ -67,7 +67,7 @@ export function buttonClassName({
   className?: string;
 } = {}): string {
   return cn(
-    "inline-flex items-center justify-center rounded-md font-semibold transition",
+    "inline-flex cursor-pointer items-center justify-center rounded-lg font-semibold transition duration-200 ease-out",
     "disabled:cursor-not-allowed",
     variantClass[variant],
     sizeClass[size],

@@ -47,7 +47,7 @@ export function TeacherOnboardingSessionSteps({
             const maxLength = section === 4 ? 120 : 400;
 
             return (
-              <div key={section} className="border-b border-[#edddd4] pb-4">
+              <div key={section} className="border-b border-[#e7e5e4] pb-4">
                 <button
                   type="button"
                   className="flex w-full items-center justify-between text-start font-semibold text-zinc-950"
@@ -92,11 +92,11 @@ export function TeacherOnboardingSessionSteps({
                         className={`${authInputClassName} resize-y`}
                       />
                     )}
-                    <p className="rounded-xl bg-[#fff4ed] px-3 py-2 text-xs text-[#9a3412]">
+                    <p className="rounded-xl bg-[#f5efe6] px-3 py-2 text-xs text-[#9a3412]">
                       {t("descWarning")}
                     </p>
                     <div className="flex items-center justify-between gap-3">
-                      <p className="text-xs font-medium text-[#c2410c]">
+                      <p className="text-xs font-medium text-[#9a3412]">
                         {t("characterCount", { count: value.length, max: maxLength })}
                       </p>
                       {section < 4 ? (
@@ -122,9 +122,9 @@ export function TeacherOnboardingSessionSteps({
         <section className="space-y-5">
           <h1 className="text-3xl font-semibold tracking-tight text-zinc-950">{t("videoTitle")}</h1>
           <p className="text-sm leading-6 text-zinc-600">{t("videoDescription")}</p>
-          <div className="rounded-2xl border border-[#edddd4] bg-white p-5">
+          <div className="rounded-2xl border border-[#e7e5e4] bg-white p-5">
             <p className="text-sm font-medium text-zinc-700">{t("mentionLabel")}</p>
-            <p className="mt-2 font-mono text-xl tracking-wide text-[#c2410c]">
+            <p className="mt-2 font-mono text-xl tracking-wide text-[#9a3412]">
               {draft.mentionCode}
             </p>
             <p className="mt-3 text-sm leading-6 text-zinc-600">{t("mentionHelp")}</p>
@@ -148,9 +148,9 @@ export function TeacherOnboardingSessionSteps({
             {t("availabilityTitle")}
           </h1>
           <p className="text-sm leading-6 text-zinc-600">{t("availabilityDescription")}</p>
-          <div className="overflow-x-auto rounded-2xl border border-[#edddd4] bg-white">
+          <div className="overflow-x-auto rounded-2xl border border-[#e7e5e4] bg-white">
             <table className="min-w-full text-sm">
-              <thead className="bg-[#fff4ed] text-[#9a3412]">
+              <thead className="bg-[#f5efe6] text-[#9a3412]">
                 <tr>
                   <th className="px-3 py-2 text-start">{t("day")}</th>
                   <th className="px-3 py-2 text-start">{t("available")}</th>
@@ -167,7 +167,7 @@ export function TeacherOnboardingSessionSteps({
                   }
 
                   return (
-                    <tr key={weekday} className="border-t border-[#edddd4]">
+                    <tr key={weekday} className="border-t border-[#e7e5e4]">
                       <td className="px-3 py-2 font-medium">{weekdayLabels[weekday]}</td>
                       <td className="px-3 py-2">
                         <input
@@ -182,7 +182,7 @@ export function TeacherOnboardingSessionSteps({
                               ),
                             })
                           }
-                          className="size-4 rounded border-zinc-300 text-[#c2410c]"
+                          className="size-4 rounded border-zinc-300 text-[#9a3412]"
                         />
                       </td>
                       <td className="px-3 py-2">
@@ -244,10 +244,10 @@ export function TeacherOnboardingSessionSteps({
         <section className="space-y-5">
           <h1 className="text-3xl font-semibold tracking-tight text-zinc-950">{t("pricingTitle")}</h1>
           <p className="text-sm leading-6 text-zinc-600">{t("pricingDescription")}</p>
-          <div className="rounded-2xl border border-[#edddd4] bg-white p-5">
+          <div className="rounded-2xl border border-[#e7e5e4] bg-white p-5">
             <p className="text-sm font-medium text-zinc-500">{t("priceRangeLabel")}</p>
-            <div className="mt-4 h-2 rounded-full bg-[#edddd4]">
-              <div className="h-2 w-1/2 rounded-full bg-[#c2410c]/40" />
+            <div className="mt-4 h-2 rounded-full bg-[#e7e5e4]">
+              <div className="h-2 w-1/2 rounded-full bg-[#9a3412]/40" />
             </div>
             <p className="mt-3 text-sm text-zinc-500">{t("priceRangeSoon")}</p>
           </div>
@@ -256,7 +256,7 @@ export function TeacherOnboardingSessionSteps({
               type="checkbox"
               checked={draft.pricingAcknowledged}
               onChange={(event) => updateDraft({ pricingAcknowledged: event.target.checked })}
-              className="mt-1 size-4 rounded border-zinc-300 text-[#c2410c]"
+              className="mt-1 size-4 rounded border-zinc-300 text-[#9a3412]"
             />
             {t("pricingAcknowledge")}
           </label>

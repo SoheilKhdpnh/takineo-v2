@@ -319,7 +319,7 @@ export function SessionWhiteboard({
           id="board-ipa-palette"
           role="group"
           aria-label={t("board.tools.ipa")}
-          className="absolute inset-x-3 top-14 z-20 max-h-[60%] overflow-y-auto rounded-lg border border-line bg-surface p-3 shadow-[0_18px_50px_-30px_rgba(20,34,31,0.45)] sm:inset-x-auto sm:start-3 sm:w-[22rem]"
+          className="absolute inset-x-3 top-14 z-20 max-h-[60%] overflow-y-auto rounded-lg border border-line bg-surface p-3 shadow-[0_18px_50px_-30px_rgba(28,25,23,0.45)] sm:inset-x-auto sm:start-3 sm:w-[22rem]"
         >
           <div className="mb-2 flex items-center justify-between">
             <p className="text-sm font-semibold text-ink">{t("board.tools.ipa")}</p>

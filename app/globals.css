@@ -3,16 +3,16 @@
 @theme inline {
   --font-sans: var(--font-interface);
   --font-display: var(--font-heading);
-  --color-ink: #14221f;
-  --color-ink-muted: #4d5f59;
-  --color-canvas: #fffaf6;
-  --color-surface: #fffaf6;
-  --color-primary: #c2410c;
-  --color-primary-hover: #9a3412;
-  --color-mint: #fff4ed;
-  --color-accent: #c2410c;
-  --color-accent-soft: #f8e4d2;
-  --color-line: #edddd4;
+  --color-ink: #1c1917;
+  --color-ink-muted: #57534e;
+  --color-canvas: #faf7f2;
+  --color-surface: #ffffff;
+  --color-primary: #9a3412;
+  --color-primary-hover: #7c2d12;
+  --color-mint: #f5efe6;
+  --color-accent: #a16207;
+  --color-accent-soft: #f3e6c8;
+  --color-line: #e7e5e4;
   --color-danger: #9f2d2d;
   --radius-sm: 0.5rem;
   --radius-md: 0.875rem;
@@ -71,7 +71,9 @@ body {
   font-weight: 420;
   line-height: 1.7;
   color: var(--color-ink);
-  background: var(--color-canvas);
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 28rem),
+    var(--color-canvas);
 }
 
 h1,

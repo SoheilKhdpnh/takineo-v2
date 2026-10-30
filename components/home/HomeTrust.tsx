@@ -20,17 +20,17 @@ export function HomeTrust({
   imageAlt: string;
 }) {
   return (
-    <section className="border-y border-line bg-mint/60">
+    <section className="border-y border-line bg-mint">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:gap-12">
-        <div className="overflow-hidden rounded-xl border border-line bg-surface">
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
           <Image
             src="/images/home/supporting-conversation.webp"
             alt={imageAlt}
-            width={960}
-            height={720}
-            quality={70}
+            width={961}
+            height={809}
+            quality={85}
             sizes="(max-width: 1024px) 100vw, 520px"
-            className="h-full w-full object-cover"
+            className="h-auto w-full"
           />
         </div>
 

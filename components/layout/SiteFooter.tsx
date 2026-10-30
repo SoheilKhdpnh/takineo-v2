@@ -15,7 +15,7 @@ export async function SiteFooter({
   });
 
   return (
-    <footer className="mt-auto border-t border-line bg-[#fffaf6]">
+    <footer className="mt-auto border-t border-line bg-canvas">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-start sm:justify-between sm:px-6">
         <div>
           <TalkinuWordmark brand={t("brand")} markClassName="size-8" />
@@ -28,16 +28,16 @@ export async function SiteFooter({
           aria-label={t("footerNavigationLabel")}
           className="flex flex-col gap-2 text-sm font-medium text-ink"
         >
-          <Link href="/teachers" className="hover:text-[#c2410c]">
+          <Link href="/teachers" className="cursor-pointer transition duration-200 hover:text-primary">
             {t("teachers")}
           </Link>
-          <Link href="/blog" className="hover:text-[#c2410c]">
+          <Link href="/blog" className="cursor-pointer transition duration-200 hover:text-primary">
             {t("blog")}
           </Link>
-          <Link href="/sign-up" className="hover:text-[#c2410c]">
+          <Link href="/sign-up" className="cursor-pointer transition duration-200 hover:text-primary">
             {t("getStarted")}
           </Link>
-          <Link href="/sign-in" className="hover:text-[#c2410c]">
+          <Link href="/sign-in" className="cursor-pointer transition duration-200 hover:text-primary">
             {t("signIn")}
           </Link>
         </nav>

@@ -158,7 +158,7 @@ export function TeacherProfileOverview({
 
   return (
     <div className="px-4 py-6 sm:px-6 lg:px-8">
-      <div className="overflow-hidden rounded-[1.75rem] border border-[#edddd4] bg-white shadow-[0_24px_60px_-42px_rgba(28,20,16,0.45)]">
+      <div className="overflow-hidden rounded-[1.75rem] border border-[#e7e5e4] bg-white shadow-[0_24px_60px_-42px_rgba(28,20,16,0.45)]">
         <div className="relative h-44 sm:h-60">
           <Image
             src={TEACHER_DEFAULT_COVER}
@@ -168,11 +168,11 @@ export function TeacherProfileOverview({
             sizes="(min-width: 1024px) 70vw, 100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1c1410]/35 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1c1917]/35 via-transparent to-transparent" />
           <button
             type="button"
             onClick={() => openEditor("photos")}
-            className="absolute end-4 top-4 inline-flex min-h-10 items-center gap-2 rounded-xl bg-white/85 px-3 text-sm font-semibold text-zinc-800 shadow-sm backdrop-blur transition hover:bg-white"
+            className="absolute end-4 top-4 inline-flex min-h-10 items-center gap-2 rounded-xl bg-white px-3 text-sm font-semibold text-zinc-800 shadow-sm transition duration-200 hover:bg-[#f5efe6]"
           >
             <CameraIcon className="size-4" />
             {t("changeCoverPhoto")}
@@ -183,7 +183,7 @@ export function TeacherProfileOverview({
           <div className="-mt-12 flex flex-col gap-5 sm:-mt-14 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
               <div className="relative size-24 shrink-0 sm:size-28">
-                <span className="grid size-full place-items-center overflow-hidden rounded-full border-4 border-white bg-[#fff4ed] text-3xl font-semibold text-[#c2410c] shadow-sm">
+                <span className="grid size-full place-items-center overflow-hidden rounded-full border-4 border-white bg-[#f5efe6] text-3xl font-semibold text-[#9a3412] shadow-sm">
                   {userImage ? (
                     // Better Auth profile images may come from arbitrary provider URLs.
                     // eslint-disable-next-line @next/next/no-img-element
@@ -202,7 +202,7 @@ export function TeacherProfileOverview({
                   type="button"
                   aria-label={t("changeProfilePhoto")}
                   onClick={() => openEditor("photos")}
-                  className="absolute bottom-0.5 end-0.5 grid size-9 place-items-center rounded-full border-2 border-white bg-[#c2410c] text-white shadow transition hover:bg-[#9a3412]"
+                  className="absolute bottom-0.5 end-0.5 grid size-9 place-items-center rounded-full border-2 border-white bg-[#9a3412] text-white shadow transition hover:bg-[#7c2d12]"
                 >
                   <CameraIcon className="size-4" />
                 </button>
@@ -214,7 +214,7 @@ export function TeacherProfileOverview({
                     {displayName}
                   </h1>
                   {profile.applicationStatus === "APPROVED" ? (
-                    <span className="inline-flex items-center rounded-full bg-[#fff4ed] px-2.5 py-1 text-xs font-semibold text-[#9a3412]">
+                    <span className="inline-flex items-center rounded-full bg-[#f5efe6] px-2.5 py-1 text-xs font-semibold text-[#9a3412]">
                       {t("verifiedBadge")}
                     </span>
                   ) : null}
@@ -239,7 +239,7 @@ export function TeacherProfileOverview({
             <button
               type="button"
               onClick={() => openEditor("details")}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#c2410c] px-4 text-sm font-semibold text-white shadow-[0_12px_24px_-16px_rgba(194,65,12,0.95)] transition hover:bg-[#9a3412]"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#9a3412] px-4 text-sm font-semibold text-white shadow-[0_12px_24px_-16px_rgba(154,52,18,0.95)] transition hover:bg-[#7c2d12]"
             >
               <PencilIcon className="size-4" />
               {t("editProfile")}
@@ -252,9 +252,9 @@ export function TeacherProfileOverview({
         {stats.map((stat) => (
           <article
             key={stat.label}
-            className="rounded-2xl border border-[#edddd4] bg-white p-5"
+            className="rounded-2xl border border-[#e7e5e4] bg-white p-5"
           >
-            <p className="text-xs font-semibold tracking-wide text-[#c2410c] uppercase">
+            <p className="text-xs font-semibold tracking-wide text-[#9a3412] uppercase">
               {stat.label}
             </p>
             <p className="mt-3 text-2xl font-semibold tracking-tight text-zinc-950">
@@ -266,11 +266,11 @@ export function TeacherProfileOverview({
       </div>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
-        <section className="rounded-2xl border border-[#edddd4] bg-white p-5 sm:p-6">
+        <section className="rounded-2xl border border-[#e7e5e4] bg-white p-5 sm:p-6">
           <div
             role="tablist"
             aria-label={t("tabsLabel")}
-            className="flex gap-1 overflow-x-auto border-b border-[#edddd4] pb-px"
+            className="flex gap-1 overflow-x-auto border-b border-[#e7e5e4] pb-px"
           >
             {tabs.map((item) => (
               <button
@@ -282,13 +282,13 @@ export function TeacherProfileOverview({
                 className={cn(
                   "relative shrink-0 px-3 py-3 text-sm font-semibold transition",
                   tab === item.id
-                    ? "text-[#c2410c]"
+                    ? "text-[#9a3412]"
                     : "text-zinc-500 hover:text-zinc-800",
                 )}
               >
                 {item.label}
                 {tab === item.id ? (
-                  <span className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-[#c2410c]" />
+                  <span className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-[#9a3412]" />
                 ) : null}
               </button>
             ))}
@@ -312,7 +312,7 @@ export function TeacherProfileOverview({
                       {languages.map((language) => (
                         <span
                           key={language}
-                          className="rounded-full border border-[#edddd4] bg-[#fffaf6] px-3 py-1.5 text-xs font-semibold text-[#9a3412]"
+                          className="rounded-full border border-[#e7e5e4] bg-[#faf7f2] px-3 py-1.5 text-xs font-semibold text-[#9a3412]"
                         >
                           {language}
                         </span>
@@ -350,7 +350,7 @@ export function TeacherProfileOverview({
                       {profile.education.map((row) => (
                         <li
                           key={row.id}
-                          className="rounded-xl border border-[#edddd4] bg-[#fffaf6] px-4 py-3"
+                          className="rounded-xl border border-[#e7e5e4] bg-[#faf7f2] px-4 py-3"
                         >
                           <p className="text-sm font-semibold text-zinc-950">
                             {row.degree}
@@ -386,7 +386,7 @@ export function TeacherProfileOverview({
                       {profile.certifications.map((row) => (
                         <li
                           key={row.id}
-                          className="rounded-xl border border-[#edddd4] bg-[#fffaf6] px-4 py-3"
+                          className="rounded-xl border border-[#e7e5e4] bg-[#faf7f2] px-4 py-3"
                         >
                           <p className="text-sm font-semibold text-zinc-950">
                             {row.name}
@@ -402,25 +402,25 @@ export function TeacherProfileOverview({
               ) : null}
             </div>
 
-            <aside className="rounded-2xl border border-[#edddd4] bg-[#fffaf6] p-4">
+            <aside className="rounded-2xl border border-[#e7e5e4] bg-[#faf7f2] p-4">
               <h3 className="text-sm font-semibold text-zinc-950">
                 {t("highlightsHeading")}
               </h3>
               <ul className="mt-3 space-y-2.5 text-sm leading-6 text-zinc-600">
                 <li className="flex gap-2">
-                  <span className="mt-1 size-1.5 shrink-0 rounded-full bg-[#c2410c]" />
+                  <span className="mt-1 size-1.5 shrink-0 rounded-full bg-[#9a3412]" />
                   {t("highlightSessions")}
                 </li>
                 <li className="flex gap-2">
-                  <span className="mt-1 size-1.5 shrink-0 rounded-full bg-[#c2410c]" />
+                  <span className="mt-1 size-1.5 shrink-0 rounded-full bg-[#9a3412]" />
                   {t("highlightHuman")}
                 </li>
                 <li className="flex gap-2">
-                  <span className="mt-1 size-1.5 shrink-0 rounded-full bg-[#c2410c]" />
+                  <span className="mt-1 size-1.5 shrink-0 rounded-full bg-[#9a3412]" />
                   {t("highlightTimezone", { timezone: profile.timezone })}
                 </li>
               </ul>
-              <p className="mt-4 rounded-xl bg-[#fff4ed] px-3 py-2.5 text-xs leading-5 text-[#9a3412]">
+              <p className="mt-4 rounded-xl bg-[#f5efe6] px-3 py-2.5 text-xs leading-5 text-[#9a3412]">
                 {t("highlightNote")}
               </p>
             </aside>
@@ -428,47 +428,47 @@ export function TeacherProfileOverview({
         </section>
 
         <aside className="space-y-4">
-          <div className="rounded-2xl border border-[#edddd4] bg-[#c2410c] p-5 text-white">
+          <div className="rounded-2xl border border-[#e7e5e4] bg-[#9a3412] p-5 text-white">
             <p className="text-sm font-semibold">{t("availabilityTitle")}</p>
             <p className="mt-2 text-sm leading-6 text-white/85">
               {t("availabilityBody")}
             </p>
             <a
               href="#schedule"
-              className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-white px-4 text-sm font-semibold text-[#c2410c] transition hover:bg-[#fff4ed]"
+              className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-white px-4 text-sm font-semibold text-[#9a3412] transition hover:bg-[#f5efe6]"
             >
               {t("setAvailability")}
             </a>
           </div>
 
-          <div className="rounded-2xl border border-[#edddd4] bg-white p-5">
+          <div className="rounded-2xl border border-[#e7e5e4] bg-white p-5">
             <h3 className="text-sm font-semibold text-zinc-950">
               {t("quickActions")}
             </h3>
             <div className="mt-3 flex flex-col gap-2">
               <a
                 href="#schedule"
-                className="rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-700 transition hover:bg-[#fff4ed] hover:text-[#9a3412]"
+                className="rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-700 transition hover:bg-[#f5efe6] hover:text-[#9a3412]"
               >
                 {t("actionAvailability")}
               </a>
               <Link
                 href="/teacher/video"
-                className="rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-700 transition hover:bg-[#fff4ed] hover:text-[#9a3412]"
+                className="rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-700 transition hover:bg-[#f5efe6] hover:text-[#9a3412]"
               >
                 {t("actionVideo")}
               </Link>
               <button
                 type="button"
                 onClick={() => openEditor("details")}
-                className="rounded-xl px-3 py-2.5 text-start text-sm font-medium text-zinc-700 transition hover:bg-[#fff4ed] hover:text-[#9a3412]"
+                className="rounded-xl px-3 py-2.5 text-start text-sm font-medium text-zinc-700 transition hover:bg-[#f5efe6] hover:text-[#9a3412]"
               >
                 {t("actionEdit")}
               </button>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#edddd4] bg-[#1c1410] p-5 text-[#fffaf6]">
+          <div className="rounded-2xl border border-[#e7e5e4] bg-[#1c1917] p-5 text-[#faf7f2]">
             <p className="text-sm font-semibold">{t("growthTitle")}</p>
             <p className="mt-2 text-sm leading-6 text-white/70">
               {t("growthBody")}

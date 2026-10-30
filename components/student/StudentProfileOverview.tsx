@@ -61,7 +61,7 @@ function ProgressRing({
           cy="60"
           r="48"
           fill="none"
-          stroke="#edddd4"
+          stroke="#e7e5e4"
           strokeWidth="10"
         />
         <circle
@@ -69,7 +69,7 @@ function ProgressRing({
           cy="60"
           r="48"
           fill="none"
-          stroke="#fdba74"
+          stroke="#e8d5a3"
           strokeWidth="10"
           strokeDasharray="301.6 301.6"
           strokeDashoffset="301.6"
@@ -195,7 +195,7 @@ export function StudentProfileOverview({
 
   return (
     <div className="px-4 py-6 sm:px-6 lg:px-8">
-      <div className="overflow-hidden rounded-[1.75rem] border border-[#edddd4] bg-white shadow-[0_24px_60px_-42px_rgba(28,20,16,0.45)]">
+      <div className="overflow-hidden rounded-[1.75rem] border border-[#e7e5e4] bg-white shadow-[0_24px_60px_-42px_rgba(28,20,16,0.45)]">
         <div className="relative h-40 sm:h-52">
           <Image
             src={STUDENT_DEFAULT_COVER}
@@ -205,13 +205,13 @@ export function StudentProfileOverview({
             sizes="(min-width: 1024px) 70vw, 100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1c1410]/40 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1c1917]/40 via-transparent to-transparent" />
           <div className="absolute end-4 top-4 flex flex-wrap items-center gap-2">
             <button
               type="button"
               disabled={photoBusy}
               onClick={openPhotoPicker}
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-white/90 px-3 text-sm font-semibold text-zinc-800 shadow-sm backdrop-blur transition hover:bg-white disabled:opacity-60"
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-white px-3 text-sm font-semibold text-zinc-800 shadow-sm transition duration-200 hover:bg-[#f5efe6] disabled:opacity-60"
             >
               <CameraIcon className="size-4" />
               {t("changePhoto")}
@@ -219,7 +219,7 @@ export function StudentProfileOverview({
             <button
               type="button"
               onClick={() => setEditorOpen(true)}
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-white/90 px-3 text-sm font-semibold text-zinc-800 shadow-sm backdrop-blur transition hover:bg-white"
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-white px-3 text-sm font-semibold text-zinc-800 shadow-sm transition duration-200 hover:bg-[#f5efe6]"
             >
               <PencilIcon className="size-4" />
               {t("editProfile")}
@@ -231,7 +231,7 @@ export function StudentProfileOverview({
           <div className="-mt-12 flex flex-col gap-5 sm:-mt-14 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
               <div className="relative size-24 shrink-0 sm:size-28">
-                <span className="grid size-full place-items-center overflow-hidden rounded-full border-4 border-white bg-[#fff4ed] text-3xl font-semibold text-[#c2410c] shadow-sm">
+                <span className="grid size-full place-items-center overflow-hidden rounded-full border-4 border-white bg-[#f5efe6] text-3xl font-semibold text-[#9a3412] shadow-sm">
                   {image ? (
                     // Profile photos are stored as data URLs or provider URLs.
                     // eslint-disable-next-line @next/next/no-img-element
@@ -251,7 +251,7 @@ export function StudentProfileOverview({
                   aria-label={t("changePhoto")}
                   disabled={photoBusy}
                   onClick={openPhotoPicker}
-                  className="absolute bottom-0.5 end-0.5 z-10 grid size-9 place-items-center rounded-full border-2 border-white bg-[#c2410c] text-white shadow transition hover:bg-[#9a3412] disabled:opacity-60"
+                  className="absolute bottom-0.5 end-0.5 z-10 grid size-9 place-items-center rounded-full border-2 border-white bg-[#9a3412] text-white shadow transition hover:bg-[#7c2d12] disabled:opacity-60"
                 >
                   <CameraIcon className="size-4" />
                 </button>
@@ -267,29 +267,29 @@ export function StudentProfileOverview({
               <div className="min-w-0 pb-1">
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="min-w-0">
-                    <p className="text-[0.7rem] font-semibold tracking-[0.22em] text-[#c2410c] uppercase">
+                    <p className="text-[0.7rem] font-semibold tracking-[0.22em] text-[#9a3412] uppercase">
                       {t("nameEyebrow")}
                     </p>
-                    <h1 className="font-display mt-1 text-3xl leading-none font-bold tracking-[-0.03em] text-[#1c1410] sm:text-4xl">
-                      <span className="bg-[linear-gradient(180deg,#1c1410_0%,#7c2d12_100%)] bg-clip-text text-transparent">
+                    <h1 className="font-display mt-1 text-3xl leading-none font-bold tracking-[-0.03em] text-[#1c1917] sm:text-4xl">
+                      <span className="bg-[linear-gradient(180deg,#1c1917_0%,#7c2d12_100%)] bg-clip-text text-transparent">
                         {displayName}
                       </span>
                     </h1>
                     <span
                       aria-hidden="true"
-                      className="mt-2 block h-1 w-16 rounded-full bg-[linear-gradient(90deg,#c2410c,#fdba74)]"
+                      className="mt-2 block h-1 w-16 rounded-full bg-[linear-gradient(90deg,#9a3412,#e8d5a3)]"
                     />
                   </div>
                   <button
                     type="button"
                     aria-label={t("editProfile")}
                     onClick={() => setEditorOpen(true)}
-                    className="grid size-9 place-items-center rounded-xl border border-[#edddd4] bg-white text-[#c2410c] shadow-sm transition hover:bg-[#fff4ed]"
+                    className="grid size-9 place-items-center rounded-xl border border-[#e7e5e4] bg-white text-[#9a3412] shadow-sm transition hover:bg-[#f5efe6]"
                   >
                     <PencilIcon className="size-4" />
                   </button>
                   {level ? (
-                    <span className="inline-flex items-center rounded-full bg-[#fff4ed] px-2.5 py-1 text-xs font-semibold text-[#9a3412]">
+                    <span className="inline-flex items-center rounded-full bg-[#f5efe6] px-2.5 py-1 text-xs font-semibold text-[#9a3412]">
                       {t(`levels.${level}`)}
                     </span>
                   ) : null}
@@ -298,7 +298,7 @@ export function StudentProfileOverview({
                   {profile.learningGoal?.trim() || t("bioFallback")}
                 </p>
                 {photoBusy ? (
-                  <p className="mt-2 text-xs font-medium text-[#c2410c]">
+                  <p className="mt-2 text-xs font-medium text-[#9a3412]">
                     {t("photoUploading")}
                   </p>
                 ) : null}
@@ -311,9 +311,9 @@ export function StudentProfileOverview({
             </div>
           </div>
 
-          <dl className="mt-6 grid gap-3 border-t border-[#edddd4] pt-5 sm:grid-cols-3">
+          <dl className="mt-6 grid gap-3 border-t border-[#e7e5e4] pt-5 sm:grid-cols-3">
             <div>
-              <dt className="text-xs font-semibold tracking-wide text-[#c2410c] uppercase">
+              <dt className="text-xs font-semibold tracking-wide text-[#9a3412] uppercase">
                 {t("metaJoined")}
               </dt>
               <dd className="mt-1 text-sm font-semibold text-zinc-900">
@@ -321,7 +321,7 @@ export function StudentProfileOverview({
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold tracking-wide text-[#c2410c] uppercase">
+              <dt className="text-xs font-semibold tracking-wide text-[#9a3412] uppercase">
                 {t("metaGoal")}
               </dt>
               <dd className="mt-1 line-clamp-2 text-sm font-semibold text-zinc-900">
@@ -329,7 +329,7 @@ export function StudentProfileOverview({
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold tracking-wide text-[#c2410c] uppercase">
+              <dt className="text-xs font-semibold tracking-wide text-[#9a3412] uppercase">
                 {t("metaLanguage")}
               </dt>
               <dd className="mt-1 text-sm font-semibold text-zinc-900">
@@ -343,11 +343,11 @@ export function StudentProfileOverview({
       </div>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
-        <section className="rounded-2xl border border-[#edddd4] bg-white p-5 sm:p-6">
+        <section className="rounded-2xl border border-[#e7e5e4] bg-white p-5 sm:p-6">
           <div
             role="tablist"
             aria-label={t("tabsLabel")}
-            className="flex gap-1 overflow-x-auto border-b border-[#edddd4] pb-px"
+            className="flex gap-1 overflow-x-auto border-b border-[#e7e5e4] pb-px"
           >
             {tabs.map((item) => (
               <button
@@ -359,13 +359,13 @@ export function StudentProfileOverview({
                 className={cn(
                   "relative shrink-0 px-3 py-3 text-sm font-semibold transition",
                   tab === item.id
-                    ? "text-[#c2410c]"
+                    ? "text-[#9a3412]"
                     : "text-zinc-500 hover:text-zinc-800",
                 )}
               >
                 {item.label}
                 {tab === item.id ? (
-                  <span className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-[#c2410c]" />
+                  <span className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-[#9a3412]" />
                 ) : null}
               </button>
             ))}
@@ -391,9 +391,9 @@ export function StudentProfileOverview({
                         })
                       : t("levelUnknown")}
                   </p>
-                  <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-[#fff4ed]">
+                  <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-[#f5efe6]">
                     <div
-                      className="h-full rounded-full bg-[#c2410c] transition-all"
+                      className="h-full rounded-full bg-[#9a3412] transition-all"
                       style={{ width: `${levelProgress}%` }}
                     />
                   </div>
@@ -411,10 +411,10 @@ export function StudentProfileOverview({
                   {skills.map(({ key, Icon, wave4 }) => (
                     <li
                       key={key}
-                      className="rounded-2xl border border-[#edddd4] bg-[#fffaf6] p-4"
+                      className="rounded-2xl border border-[#e7e5e4] bg-[#faf7f2] p-4"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="grid size-9 place-items-center rounded-xl bg-[#fff4ed] text-[#c2410c]">
+                        <span className="grid size-9 place-items-center rounded-xl bg-[#f5efe6] text-[#9a3412]">
                           <Icon className="size-4" />
                         </span>
                         <div className="min-w-0">
@@ -426,8 +426,8 @@ export function StudentProfileOverview({
                           </p>
                         </div>
                       </div>
-                      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white ring-1 ring-[#edddd4]">
-                        <div className="h-full w-0 rounded-full bg-[#c2410c]" />
+                      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white ring-1 ring-[#e7e5e4]">
+                        <div className="h-full w-0 rounded-full bg-[#9a3412]" />
                       </div>
                     </li>
                   ))}
@@ -438,7 +438,7 @@ export function StudentProfileOverview({
                 <h3 className="text-sm font-semibold text-zinc-950">
                   {t("recentActivity")}
                 </h3>
-                <div className="mt-3 rounded-2xl border border-dashed border-[#e7c9b6] bg-[#fffaf6] px-4 py-6 text-sm leading-6 text-zinc-600">
+                <div className="mt-3 rounded-2xl border border-dashed border-[#d6d3d1] bg-[#faf7f2] px-4 py-6 text-sm leading-6 text-zinc-600">
                   {t("activityEmpty")}
                 </div>
               </div>
@@ -448,7 +448,7 @@ export function StudentProfileOverview({
           {tab === "path" ? (
             <div className="mt-6 space-y-4">
               <div className="flex items-start gap-3">
-                <span className="grid size-10 place-items-center rounded-2xl bg-[#fff4ed] text-[#c2410c]">
+                <span className="grid size-10 place-items-center rounded-2xl bg-[#f5efe6] text-[#9a3412]">
                   <PathIcon />
                 </span>
                 <div>
@@ -469,7 +469,7 @@ export function StudentProfileOverview({
                 {t("historyTitle")}
               </h2>
               <p className="text-sm leading-6 text-zinc-600">{t("historyBody")}</p>
-              <div className="rounded-2xl border border-dashed border-[#e7c9b6] bg-[#fffaf6] px-4 py-6 text-sm text-zinc-600">
+              <div className="rounded-2xl border border-dashed border-[#d6d3d1] bg-[#faf7f2] px-4 py-6 text-sm text-zinc-600">
                 {t("historyEmpty")}
               </div>
             </div>
@@ -481,14 +481,14 @@ export function StudentProfileOverview({
                 {t("goalsTitle")}
               </h2>
               {profile.learningGoal?.trim() ? (
-                <article className="rounded-2xl border border-[#edddd4] bg-[#fffaf6] p-4">
+                <article className="rounded-2xl border border-[#e7e5e4] bg-[#faf7f2] p-4">
                   <p className="text-sm font-semibold text-zinc-900">
                     {profile.learningGoal.trim()}
                   </p>
                   <p className="mt-2 text-xs text-zinc-500">{t("goalFromProfile")}</p>
                 </article>
               ) : (
-                <p className="rounded-2xl border border-dashed border-[#e7c9b6] bg-[#fffaf6] px-4 py-6 text-sm text-zinc-600">
+                <p className="rounded-2xl border border-dashed border-[#d6d3d1] bg-[#faf7f2] px-4 py-6 text-sm text-zinc-600">
                   {t("goalsEmpty")}
                 </p>
               )}
@@ -497,7 +497,7 @@ export function StudentProfileOverview({
         </section>
 
         <aside className="space-y-4">
-          <div className="rounded-2xl border border-[#edddd4] bg-white p-5">
+          <div className="rounded-2xl border border-[#e7e5e4] bg-white p-5">
             <h3 className="text-sm font-semibold text-zinc-950">
               {t("goalsAsideTitle")}
             </h3>
@@ -509,8 +509,8 @@ export function StudentProfileOverview({
                       {profile.learningGoal.trim()}
                     </span>
                   </div>
-                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#fff4ed]">
-                    <div className="h-full w-0 rounded-full bg-[#c2410c]" />
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#f5efe6]">
+                    <div className="h-full w-0 rounded-full bg-[#9a3412]" />
                   </div>
                 </div>
                 <p className="text-xs leading-5 text-zinc-500">
@@ -526,7 +526,7 @@ export function StudentProfileOverview({
 
           <div
             id="sessions"
-            className="scroll-mt-24 rounded-2xl border border-[#edddd4] bg-[#c2410c] p-5 text-white"
+            className="scroll-mt-24 rounded-2xl border border-[#e7e5e4] bg-[#9a3412] p-5 text-white"
           >
             <p className="text-sm font-semibold">{t("nextSessionTitle")}</p>
             <p className="mt-2 text-sm leading-6 text-white/85">
@@ -535,7 +535,7 @@ export function StudentProfileOverview({
             <div className="mt-4 flex flex-col gap-2">
               <a
                 href="#student-sessions"
-                className="inline-flex min-h-11 items-center justify-center rounded-xl bg-white px-4 text-sm font-semibold text-[#c2410c] transition hover:bg-[#fff4ed]"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl bg-white px-4 text-sm font-semibold text-[#9a3412] transition hover:bg-[#f5efe6]"
               >
                 {t("viewSessions")}
               </a>
@@ -550,10 +550,10 @@ export function StudentProfileOverview({
 
           <div
             id="vocabulary"
-            className="scroll-mt-24 rounded-2xl border border-[#edddd4] bg-white p-5"
+            className="scroll-mt-24 rounded-2xl border border-[#e7e5e4] bg-white p-5"
           >
             <div className="flex items-start gap-3">
-              <span className="grid size-10 place-items-center rounded-2xl bg-[#fff4ed] text-[#c2410c]">
+              <span className="grid size-10 place-items-center rounded-2xl bg-[#f5efe6] text-[#9a3412]">
                 <TrophyIcon />
               </span>
               <div>
@@ -567,7 +567,7 @@ export function StudentProfileOverview({
             </div>
           </div>
 
-          <div className="relative isolate overflow-hidden rounded-2xl border border-[#edddd4] p-5 text-white">
+          <div className="relative isolate overflow-hidden rounded-2xl border border-[#e7e5e4] p-5 text-white">
             <Image
               src="/images/teacher-journey-mountain.png"
               alt=""
@@ -575,7 +575,7 @@ export function StudentProfileOverview({
               sizes="20rem"
               className="-z-10 object-cover"
             />
-            <div className="absolute inset-0 -z-10 bg-[#1c1410]/75" />
+            <div className="absolute inset-0 -z-10 bg-[#1c1917]/75" />
             <p className="text-sm font-semibold">{t("footerBannerTitle")}</p>
             <p className="mt-2 text-xs leading-5 text-white/80">
               {t("footerBannerBody")}
@@ -591,15 +591,15 @@ export function StudentProfileOverview({
           role="dialog"
           aria-modal="true"
           aria-labelledby="student-edit-title"
-          className="fixed inset-0 z-50 grid place-items-end bg-[#1c1410]/45 p-3 backdrop-blur-[2px] sm:place-items-center sm:p-6"
+          className="fixed inset-0 z-50 grid place-items-end bg-[#1c1917]/45 p-3 sm:place-items-center sm:p-6"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
               setEditorOpen(false);
             }
           }}
         >
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[1.75rem] border border-[#edddd4] bg-[#fffaf6] shadow-[0_40px_120px_-40px_rgba(28,20,16,0.6)]">
-            <header className="flex items-start justify-between gap-4 border-b border-[#edddd4] bg-white px-5 py-4">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[1.75rem] border border-[#e7e5e4] bg-[#faf7f2] shadow-[0_40px_120px_-40px_rgba(28,20,16,0.6)]">
+            <header className="flex items-start justify-between gap-4 border-b border-[#e7e5e4] bg-white px-5 py-4">
               <div>
                 <h2
                   id="student-edit-title"
@@ -615,7 +615,7 @@ export function StudentProfileOverview({
                 type="button"
                 aria-label={t("editorClose")}
                 onClick={() => setEditorOpen(false)}
-                className="grid size-9 place-items-center rounded-xl text-zinc-500 hover:bg-[#fff4ed]"
+                className="grid size-9 place-items-center rounded-xl text-zinc-500 hover:bg-[#f5efe6]"
               >
                 <CloseIcon />
               </button>

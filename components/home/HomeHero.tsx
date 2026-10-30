@@ -19,37 +19,13 @@ export function HomeHero({
   imageAlt: string;
 }) {
   return (
-    <section className="relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-      >
-        <div className="absolute -end-24 -top-28 size-[28rem] rounded-full bg-primary/15 blur-3xl" />
-        <div className="absolute -start-20 bottom-0 size-[22rem] rounded-full bg-accent/15 blur-3xl" />
-        <div className="absolute start-1/2 top-12 size-[18rem] -translate-x-1/2 rounded-full bg-mint/80 blur-2xl" />
-        <svg
-          className="absolute end-[-4rem] top-8 hidden h-[28rem] w-[28rem] text-primary/10 lg:block"
-          viewBox="0 0 320 320"
-          fill="none"
-        >
-          <circle cx="160" cy="160" r="118" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="160" cy="160" r="78" stroke="currentColor" strokeWidth="1.5" />
-          <rect
-            x="86"
-            y="86"
-            width="148"
-            height="148"
-            rx="36"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-        </svg>
-      </div>
-
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pb-12 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-2 lg:gap-14 lg:pb-16">
+    <section className="relative">
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:px-6 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-20">
         <div>
-          <p className="text-sm font-semibold text-primary">{eyebrow}</p>
-          <h1 className="mt-4 max-w-xl text-4xl text-ink sm:text-5xl lg:text-6xl">
+          <p className="inline-flex items-center rounded-full border border-accent-soft bg-accent-soft px-3 py-1 text-sm font-semibold text-primary">
+            {eyebrow}
+          </p>
+          <h1 className="mt-5 max-w-xl text-4xl text-ink sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
             {title}
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-8 text-ink-muted">
@@ -76,20 +52,16 @@ export function HomeHero({
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-xl border border-line bg-surface shadow-[0_24px_60px_-32px_rgba(20,34,31,0.45)]">
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_24px_50px_-32px_rgba(28,25,23,0.45)]">
           <Image
             src="/images/home/hero-conversation.webp"
             alt={imageAlt}
-            width={1280}
-            height={720}
+            width={961}
+            height={809}
             priority
-            quality={70}
+            quality={85}
             sizes="(max-width: 1024px) 100vw, 540px"
-            className="h-full w-full object-cover"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-primary/20 via-transparent to-accent/10"
+            className="h-auto w-full"
           />
         </div>
       </div>
