@@ -46,6 +46,8 @@ describe("llama.cpp analysis adapter", () => {
         expect(args[args.indexOf("-ngl") + 1]).toBe("0");
         expect(args).toContain("-st");
         expect(args).toContain("--simple-io");
+        expect(args).toContain("--no-warmup");
+        expect(args).toContain("--no-display-prompt");
         return {
           stdout: `load time = 12ms\n${JSON.stringify(validOutput)}\nllama_print_timings: done`,
           stderr: "",
@@ -62,6 +64,10 @@ describe("llama.cpp analysis adapter", () => {
 
     expect(output.overallLevelEstimate).toBe("A2");
     expect(output.corrections).toHaveLength(1);
+    expect(engine.identity).toEqual({
+      engine: "llama.cpp",
+      model: "Qwen2.5-7B-Instruct-Q4_K_M",
+    });
     expect(output.vocabulary).toEqual([]);
     expect(capturedPrompt).toContain("Yesterday I go to the university");
     expect(capturedPrompt).toContain("The student working level is A2");

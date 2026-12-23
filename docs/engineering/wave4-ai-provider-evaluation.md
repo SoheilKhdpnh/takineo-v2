@@ -344,6 +344,25 @@ expected lexical pair is `discuss about`→`discussed`. Teacher line untouched; 
 invented C1 `substantial`. Do not treat raw `passesCoreQuality` as "the model
 already emitted one correction per occurrence."
 
+**Mixed-file workstation probe (2026-09-17):** `D:\test.wav` is a ~9m51s
+stereo IELTS-style recording with identical L/R channels. Whisper
+`large-v3-turbo` transcribed it as one mixed mono track (no speaker split).
+CPU `llama-cli` Q4_K_M then produced schema-valid JSON through the normal
+`parseAnalysisEngineOutput` path (not the probe's raw-stdout recovery
+fallback). Raw output had 12 corrections; `expandErrorCorrectionCitations`
+split those into 16; `acceptCorrections` kept 6. Drops were citation-grounding
+failures (wrong segment index, or a split token that is not unique in the
+segment), not a speaker-role check — every segment was labeled `STUDENT`.
+The model did propose examiner speech as student errors (including `where is
+your hometown` and the `At what age ... ideas and why` question). The
+surviving `GRAMMAR`/`PRESENT_SIMPLE` weak point (threshold 2) was built from
+three mislabeled non-tense items: a likely Whisper-mishearing (`sports and`)
+and two punctuation fixes on the examiner question (`ideas` / `why`). That is
+a fabricated pedagogical pattern. Subtype classification on this checkpoint
+is not yet reliable, and subtype is exactly what feeds the weak-point
+counter. This does not block the dual-track production path, which never
+sends mixed audio into analysis.
+
 ### 4.3 Where this actually runs — locked
 
 Wave 4 compute is a **separate, modest CPU-only Iranian VPS**, decoupled from the

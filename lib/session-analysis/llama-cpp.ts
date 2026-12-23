@@ -33,6 +33,10 @@ export function createLlamaCppAnalysisEngine(input: {
   const runner = input.runner ?? runCommand;
 
   return {
+    identity: {
+      engine: "llama.cpp",
+      model: input.config.llamaModelId,
+    },
     async analyze({ tracks, declaredStudentLevel }) {
       const prompt = renderQwenChatPrompt(
         ANALYSIS_SYSTEM_PROMPT,
@@ -56,6 +60,7 @@ export function createLlamaCppAnalysisEngine(input: {
             String(input.config.llamaTemperature),
             "--simple-io",
             "-st",
+            "--no-warmup",
             "--no-display-prompt",
             "-p",
             prompt,

@@ -71,9 +71,11 @@ export async function POST(request: Request) {
 
     return Response.json(
       {
+        runId: result.runId,
+        status: result.status,
         degradations: result.degradations,
-        weakPointCount: result.weakPoints.length,
-        correctionCount: result.corrections.length,
+        weakPointCount: result.weakPointCount,
+        correctionCount: result.correctionCount,
       },
       { status: 200, headers: privateHeaders },
     );

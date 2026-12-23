@@ -52,9 +52,11 @@ describe("session analysis internal job route", () => {
       storage: { head: vi.fn(), openReadStream: vi.fn(), delete: vi.fn() },
     });
     mocks.analyzeCompletedSession.mockResolvedValue({
+      runId: "run-1",
+      status: "SUCCEEDED",
       degradations: [],
-      weakPoints: [{ subtype: "PAST_SIMPLE" }],
-      corrections: [{ type: "GRAMMAR_ERROR" }],
+      weakPointCount: 1,
+      correctionCount: 1,
     });
   });
 
@@ -88,6 +90,8 @@ describe("session analysis internal job route", () => {
     const response = await runSessionAnalysisJob(request("s".repeat(32)));
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toEqual({
+      runId: "run-1",
+      status: "SUCCEEDED",
       degradations: [],
       weakPointCount: 1,
       correctionCount: 1,
