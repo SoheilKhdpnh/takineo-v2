@@ -8,6 +8,7 @@ import type {
   BookableSlotsResponse,
   PublicTeacherDetail,
 } from "@/components/booking/student-booking-api";
+import { AparatEmbed } from "@/components/video/AparatEmbed";
 import { Link } from "@/i18n/navigation";
 import { BOOKING_OPERATIONAL_TIMEZONE } from "@/lib/domain/booking-policy";
 import { cn } from "@/lib/ui/cn";
@@ -221,6 +222,24 @@ export function PublicTeacherProfileLayout({
                   </span>
                 ))}
               </div>
+            </section>
+
+            <section className="rounded-[1.5rem] border border-[#e7e5e4] bg-white p-5 shadow-[0_18px_40px_-34px_rgba(28,20,16,0.4)] sm:p-6">
+              <h2 className="text-lg font-semibold text-[#1c1917]">
+                {t("introVideoTitle")}
+              </h2>
+              {teacher.introductionVideoEmbedUrl ? (
+                <div className="mt-4">
+                  <AparatEmbed
+                    embedUrl={teacher.introductionVideoEmbedUrl}
+                    title={t("introVideoPlayerTitle")}
+                  />
+                </div>
+              ) : (
+                <p className="mt-3 text-sm leading-7 text-zinc-600">
+                  {t("videoPlaceholder")}
+                </p>
+              )}
             </section>
 
             <section className="overflow-hidden rounded-[1.5rem] border border-[#e7e5e4] bg-white shadow-[0_18px_40px_-34px_rgba(28,20,16,0.4)]">

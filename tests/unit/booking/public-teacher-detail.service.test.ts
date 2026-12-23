@@ -73,6 +73,9 @@ const publicRow = {
   introVideo: {
     status:
       "APPROVED",
+
+    aparatUrl:
+      "https://www.aparat.com/v/abcDE12",
   },
 };
 
@@ -124,6 +127,9 @@ describe(
 
           teachingLanguage:
             "en",
+
+          introductionVideoEmbedUrl:
+            "https://www.aparat.com/video/video/embed/videohash/abcDE12/vt/frame",
         });
 
         expect(
@@ -177,6 +183,9 @@ describe(
             introVideo: {
               select: {
                 status:
+                  true,
+
+                aparatUrl:
                   true,
               },
             },

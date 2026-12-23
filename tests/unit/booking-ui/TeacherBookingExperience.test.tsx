@@ -136,6 +136,7 @@ const teacher = {
   experienceYears: 6,
   nativeLanguage: "fa" as const,
   teachingLanguage: "en" as const,
+  introductionVideoEmbedUrl: null,
 };
 
 const slotA = {

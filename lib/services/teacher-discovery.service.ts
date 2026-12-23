@@ -1,6 +1,9 @@
 import "server-only";
 
 import {
+  parseAparatVideoUrl,
+} from "@/lib/domain/aparat-video";
+import {
   isPublicTeacher,
 } from "@/lib/domain/teacher-application";
 import {
@@ -407,6 +410,9 @@ export type PublicTeacherDetail = {
 
   teachingLanguage:
     string;
+
+  introductionVideoEmbedUrl:
+    string | null;
 };
 
 function assertPublicTeacherDetailId(
@@ -495,6 +501,9 @@ export async function getPublicTeacherDetail(
             select: {
               status:
                 true,
+
+              aparatUrl:
+                true,
             },
           },
         },
@@ -538,5 +547,19 @@ export async function getPublicTeacherDetail(
 
     teachingLanguage:
       teacher.teachingLanguage,
+
+    introductionVideoEmbedUrl:
+      teacher.introVideo
+        ?.status ===
+        "APPROVED"
+        ? (
+            parseAparatVideoUrl(
+              teacher.introVideo
+                .aparatUrl ??
+                "",
+            )?.embedUrl ??
+            null
+          )
+        : null,
   };
 }

@@ -28,6 +28,7 @@ const teacher = {
   experienceYears: 6,
   nativeLanguage: "fa",
   teachingLanguage: "en",
+  introductionVideoEmbedUrl: null,
 };
 
 const slots = {
@@ -94,6 +95,28 @@ describe("student booking API client", () => {
           ...teacher,
           applicationStatus:
             "APPROVED",
+        },
+      }),
+    ).toBeNull();
+
+    expect(
+      parsePublicTeacherDetailResponse({
+        teacher: {
+          ...teacher,
+          introductionVideoEmbedUrl:
+            "https://www.aparat.com/video/video/embed/videohash/abcDE12/vt/frame",
+        },
+      })?.teacher.introductionVideoEmbedUrl,
+    ).toBe(
+      "https://www.aparat.com/video/video/embed/videohash/abcDE12/vt/frame",
+    );
+
+    expect(
+      parsePublicTeacherDetailResponse({
+        teacher: {
+          ...teacher,
+          introductionVideoEmbedUrl:
+            "javascript:alert(1)",
         },
       }),
     ).toBeNull();

@@ -133,6 +133,9 @@ const PUBLIC_DETAIL = {
 
   teachingLanguage:
     "en",
+
+  introductionVideoEmbedUrl:
+    null,
 };
 
 const SLOT_START =

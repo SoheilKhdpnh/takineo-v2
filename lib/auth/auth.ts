@@ -14,6 +14,7 @@ import { prisma } from "@/lib/db/prisma";
 import { iranPhoneToInternalEmail } from "@/lib/domain/iran-phone";
 import { isAllowedUsername } from "@/lib/domain/username";
 import { serverEnv } from "@/lib/env/server";
+import { deliverPasswordResetEmail } from "@/lib/services/password-reset-mail.service";
 import { getTrustedApplicationOrigins } from "@/lib/security/trusted-origins";
 import { isIranOtpPhoneNumber, deliverSignupOtp } from "@/lib/services/sms-otp.service";
 
@@ -100,6 +101,14 @@ export const auth = betterAuth({
     enabled: true,
     minPasswordLength: 8,
     maxPasswordLength: 128,
+    resetPasswordTokenExpiresIn: 60 * 60,
+    revokeSessionsOnPasswordReset: true,
+    sendResetPassword: async ({ user, url }) => {
+      await deliverPasswordResetEmail({
+        email: user.email,
+        url,
+      });
+    },
   },
 
   trustedOrigins: getTrustedApplicationOrigins(),

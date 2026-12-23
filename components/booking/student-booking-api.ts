@@ -20,6 +20,7 @@ export type PublicTeacherDetail = {
   experienceYears: number | null;
   nativeLanguage: ProfileLanguageCode;
   teachingLanguage: ProfileLanguageCode;
+  introductionVideoEmbedUrl: string | null;
 };
 
 export type PublicTeacherDetailResponse = {
@@ -276,7 +277,11 @@ export function parsePublicTeacherDetailResponse(
       "experienceYears",
       "nativeLanguage",
       "teachingLanguage",
+      "introductionVideoEmbedUrl",
     ]) ||
+    !isPublicIntroductionEmbed(
+      teacher.introductionVideoEmbedUrl,
+    ) ||
     !isCanonicalIdentifier(
       teacher.teacherProfileId,
     ) ||
@@ -311,8 +316,39 @@ export function parsePublicTeacherDetailResponse(
         teacher.nativeLanguage,
       teachingLanguage:
         teacher.teachingLanguage,
+      introductionVideoEmbedUrl:
+        teacher.introductionVideoEmbedUrl,
     },
   };
+}
+
+function isPublicIntroductionEmbed(
+  value: unknown,
+): value is string | null {
+  if (value === null) {
+    return true;
+  }
+
+  if (typeof value !== "string" || value.length > 180) {
+    return false;
+  }
+
+  let parsed: URL;
+  try {
+    parsed = new URL(value);
+  } catch {
+    return false;
+  }
+
+  return (
+    parsed.protocol === "https:" &&
+    parsed.hostname === "www.aparat.com" &&
+    parsed.search === "" &&
+    parsed.hash === "" &&
+    /^\/video\/video\/embed\/videohash\/[A-Za-z0-9_-]{4,32}\/vt\/frame$/.test(
+      parsed.pathname,
+    )
+  );
 }
 
 export function parseBookableSlotsResponse(
