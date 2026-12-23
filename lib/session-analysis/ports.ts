@@ -25,7 +25,13 @@ export type TranscriptionEnginePort = {
   }): Promise<EngineTrackTranscript>;
 };
 
+export type AnalysisEngineIdentity = {
+  engine: string;
+  model: string;
+};
+
 export type AnalysisEnginePort = {
+  identity?: AnalysisEngineIdentity;
   analyze(input: {
     contentSha256: string;
     tracks: EngineTrackTranscript[];
