@@ -49,7 +49,7 @@ Read the relevant documents before implementing a task:
 - Better Auth
 - Prisma ORM 7
 - PostgreSQL / Neon
-- Mux for teacher introduction video
+- Aparat for teacher introduction video
 - GitHub
 
 ## Interface quality
@@ -144,14 +144,13 @@ Application-specific rules live in:
 Requirements:
 
 - 60–120 seconds
-- direct upload to Mux
+- Aparat public URL + spoken verification code (no direct Mux upload)
 - application server must not proxy video bytes
 - pending/rejected/failed videos are not public
-- public playback is created only when appropriate for approved teachers
-- webhook processing must be idempotent
-- a provider-sync fallback exists for missed webhook events
+- public embed is shown only when appropriate for approved teachers
+- admin review confirms the spoken code
 
-Never expose Mux API secrets to client code.
+Never reintroduce Mux API secrets into client or server config.
 
 ## Database rules
 
@@ -188,7 +187,6 @@ Never commit:
 - API secrets
 - database passwords
 - Better Auth secrets
-- Mux secrets
 - private keys
 
 Client-visible environment variables must be intentionally prefixed with `NEXT_PUBLIC_`.
@@ -309,3 +307,13 @@ Before coding:
 Do not invent product behavior when the specification is ambiguous and the decision would materially affect users, security, money, permissions, or data integrity.
 
 In those cases, surface the decision to the integration lead.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
